@@ -11,53 +11,6 @@ FAT.socials = {
   spotify: "#",
 };
 
-/* Placeholder photo bank (Unsplash ids) */
-FAT.photos = {
-  eiffelSunset: "1502602898657-3e91760cbb34",
-  pontAlex: "1499856871958-5b9627545d1a",
-  eiffelBlue: "1431274172761-fca41d930114",
-  eiffelSky: "1511739001486-6bfe10ce785f",
-  rooftops: "1550340499-a6c60fc8287c",
-  arc: "1520939817895-060bdaf4fe1b",
-  parisStreet: "1471623432079-b009d30b6729",
-  seineAerial: "1525059696034-4967a8e1dca2",
-  eiffelStreet: "1503917988258-f87a78e3c995",
-  runners: "1552674605-db6ffd4facb5",
-  runnerLegs: "1571008887538-b36bb32f4571",
-  trail: "1530143311094-34d807799e8f",
-  stairs: "1476480862126-209bfaa8edc8",
-  climbOutdoor: "1522163182402-834f871fd851",
-  bouldering: "1564769662533-4f00a87b4056",
-  padel: "1612534847738-b3af9bc31f0c",
-  padelCourt: "1658491830143-72808ca237e3",
-  padelBalls: "1646649853703-7645147474ba",
-  concert: "1514525253161-7a46d19cd819",
-  friends: "1529156069898-49953e39b3ac",
-  bar: "1543007630-9710e4a00a20",
-  party: "1517457373958-b7bdd4587205",
-  dinner: "1511795409834-ef04bbd61622",
-  conference: "1540575467063-178a50c2df87",
-  meetup: "1515187029135-18ee286d815b",
-  mic: "1478737270239-2f02b77fc618",
-  mic2: "1590602847861-f357a9332bbc",
-  aiLetters: "1677442136019-21780ecad995",
-  robot: "1620712943543-bcc4688e7485",
-  confetti: "1533174072545-7a4b6ad7a6c3",
-  crowd: "1492684223066-81342ee5ff30",
-  dance: "1504609813442-a8924e83f76e",
-  office: "1559136555-9303baea8ebd",
-  coworking: "1522202176988-66273c2fd55f",
-  stage: "1516450360452-9312f5e86fc7",
-  p1: "1494790108377-be9c29b29330",
-  p2: "1507003211169-0a1dd7228f2d",
-  p3: "1500648767791-00dcc994a43e",
-  p4: "1438761681033-6461ffad8d80",
-  p5: "1534528741775-53994a69daeb",
-  p6: "1506794778202-cad84cf45f1d",
-  p7: "1517841905240-472988babdf9",
-  p8: "1544005313-94ddf0286df2",
-};
-
 FAT.ui = {
   fr: {
     nav_home: "Accueil", nav_events: "Événements", nav_podcast: "Podcast", nav_about: "L'asso",
@@ -113,41 +66,6 @@ FAT.ui = {
   },
 };
 
-FAT.text = {
-  name: "French AI Talents",
-  tagline: { fr: "La communauté des passionnés d'IA", en: "The community for AI enthusiasts" },
-  pitch: {
-    fr: "Étudiant, dev, juriste, boulangère ou CEO : si l'IA te passionne, de près ou de loin, tu es chez toi. On se retrouve en vrai, à Paris, pour courir, grimper, jouer au padel, trinquer et parler d'IA.",
-    en: "Student, developer, lawyer, baker or CEO: if you're into AI, even a little, you belong here. We meet in real life, in Paris, to run, climb, play padel, have a drink and talk AI.",
-  },
-  mission: {
-    fr: "Réunir toutes celles et ceux qui s'intéressent à l'IA, sans condition de diplôme ni de parcours, et faire rayonner le talent français dans l'IA, depuis Paris jusqu'au reste du monde.",
-    en: "Bring together everyone interested in AI, whatever their degree or background, and make French AI talent shine, from Paris to the rest of the world.",
-  },
-  ambition: {
-    fr: "La France a tout pour être une grande nation de l'IA. Il lui manquait un lieu où tous ses passionnés se rencontrent. Le voici.",
-    en: "France has everything it takes to be a great AI nation. What was missing was a place where all its enthusiasts meet. Here it is.",
-  },
-  story: {
-    fr: "Tout est parti d'un constat : les passionnés d'IA sont partout, mais ils ne se croisent jamais. Le juriste qui automatise ses contrats ne rencontre pas la dev qui entraîne des modèles, ni le prof qui teste ChatGPT en classe. En 2026, une poignée d'amis a créé French AI Talents pour changer ça : une asso gratuite, ouverte à tous, où l'on parle d'IA autour d'un run, d'un mur d'escalade ou d'un verre.",
-    en: "It started with one observation: AI enthusiasts are everywhere, but they never meet. The lawyer automating contracts never meets the developer training models, or the teacher testing ChatGPT in class. In 2026, a handful of friends founded French AI Talents to change that: a free association, open to all, where we talk AI over a run, a climbing wall or a drink.",
-  },
-};
-
-FAT.stats = [
-  { value: 200, suffix: "+", key: "members" },
-  { value: 10, suffix: "", key: "events" },
-  { value: 3, suffix: "", key: "episodes" },
-  { value: 2026, suffix: "", key: "founded" },
-];
-
-FAT.values = [
-  { icon: "∞", title: { fr: "Ouvert à tous", en: "Open to all" }, text: { fr: "Pas de diplôme requis, pas de niveau minimum. Juste l'envie.", en: "No degree required, no minimum level. Just curiosity." } },
-  { icon: "↯", title: { fr: "Hors écran", en: "Off screen" }, text: { fr: "L'IA se vit derrière un écran. Nous, on préfère se voir en vrai.", en: "AI lives behind screens. We'd rather meet in person." } },
-  { icon: "✦", title: { fr: "Fierté française", en: "French pride" }, text: { fr: "Faire briller les talents français de l'IA, ici et à l'international.", en: "Making French AI talent shine, at home and abroad." } },
-  { icon: "⇄", title: { fr: "Entraide", en: "Mutual help" }, text: { fr: "Un job, un conseil, un prompt : ici, on partage.", en: "A job, advice, a prompt: here, we share." } },
-];
-
 FAT.types = {
   afterwork: { fr: "Afterwork", en: "Afterwork", emoji: "🥂", color: "#E4572E" },
   run: { fr: "Run club", en: "Run club", emoji: "🏃", color: "#2E86AB" },
@@ -165,71 +83,6 @@ FAT.formats = [
 ];
 
 FAT.events = [
-  {
-    id: "padel-decembre", type: "padel", status: "upcoming", date: null, window: ["2026-12-12", "2026-12-20"], photo: "padel", photo2: "padelCourt",
-    title: { fr: "Tournoi de padel", en: "Padel tournament" },
-    short: { fr: "Raquettes en main, cerveaux en marche.", en: "Rackets up, brains on." },
-    place: null, time: "10:00 – 13:00", level: { fr: "Tous niveaux, initiation incluse", en: "All levels, intro session included" }, spots: 32,
-    desc: {
-      fr: "Notre tout premier tournoi de padel. Des matchs en double avec des équipes tirées au sort pour mélanger les profils, une initiation par des coachs pour celles et ceux qui n'ont jamais tenu une raquette, puis un verre au club-house pour refaire le monde de l'IA. Raquettes et balles fournies.",
-      en: "Our very first padel tournament. Doubles matches with randomly drawn teams to mix people up, an intro from coaches for anyone who has never held a racket, then a drink at the clubhouse to talk about everything AI. Rackets and balls provided.",
-    },
-    program: [
-      { t: "10:00", fr: "Accueil, café et initiation pour les débutants", en: "Welcome, coffee and intro for beginners" },
-      { t: "10:30", fr: "Matchs en double, équipes tirées au sort", en: "Doubles matches, randomly drawn teams" },
-      { t: "12:30", fr: "Finale, remise des prix et verre au club-house", en: "Final, prizes and drinks at the clubhouse" },
-    ],
-    bring: { fr: ["Une tenue de sport", "Des baskets propres", "Une gourde", "Ta bonne humeur"], en: ["Sportswear", "Clean sneakers", "A water bottle", "Good vibes"] },
-  },
-  {
-    id: "afterwork-janvier", type: "afterwork", status: "upcoming", date: "2027-01-08", photo: "bar", photo2: "friends",
-    title: { fr: "Afterwork du Nouvel An", en: "New Year Afterwork" },
-    short: { fr: "On trinque à 2027 et à tout ce qu'on va construire.", en: "Toasting to 2027 and everything we'll build." },
-    place: { fr: "Bar partenaire, Paris 11e", en: "Partner bar, Paris 11th" }, time: "19:00 – 23:00", level: { fr: "Ouvert à tous", en: "Open to all" }, spots: 120,
-    desc: {
-      fr: "Le rendez-vous incontournable de la rentrée. Une grande soirée pour rencontrer les nouveaux membres, retrouver les anciens et découvrir le programme 2027. Un petit quiz IA, des lots à gagner et, comme toujours, zéro badge et zéro pitch forcé.",
-      en: "The must-attend event of the new year. A big evening to meet new members, catch up with regulars and discover the 2027 programme. A short AI quiz, prizes to win and, as always, no badges and no forced pitching.",
-    },
-    program: [
-      { t: "19:00", fr: "Ouverture et premier verre offert", en: "Doors open, first drink on us" },
-      { t: "20:00", fr: "Le programme 2027 en 5 minutes", en: "The 2027 programme in 5 minutes" },
-      { t: "20:30", fr: "Quiz IA par équipes", en: "AI quiz in teams" },
-      { t: "21:30", fr: "Networking libre", en: "Free networking" },
-    ],
-    bring: { fr: ["Ta curiosité", "Un ou une ami(e) curieux(se)"], en: ["Your curiosity", "A curious friend"] },
-  },
-  {
-    id: "run-canal", type: "run", status: "upcoming", date: "2027-01-17", photo: "runners", photo2: "runnerLegs",
-    title: { fr: "Run club : Canal Saint-Martin", en: "Run club: Canal Saint-Martin" },
-    short: { fr: "7 km le long du canal, puis café.", en: "7 km along the canal, then coffee." },
-    place: { fr: "Départ place de la République", en: "Start at Place de la République" }, time: "10:00 – 11:30", level: { fr: "Tous niveaux (allure 6 à 7 min/km)", en: "All levels (6 to 7 min/km pace)" }, spots: 40,
-    desc: {
-      fr: "Une boucle de 7 km le long du canal Saint-Martin jusqu'au bassin de la Villette. Deux groupes d'allure, personne n'est laissé derrière. On termine autour d'un café pour parler du dernier modèle sorti.",
-      en: "A 7 km loop along the Canal Saint-Martin to the Bassin de la Villette. Two pace groups, nobody gets left behind. We finish over coffee, chatting about the latest model release.",
-    },
-    program: [
-      { t: "10:00", fr: "Échauffement collectif", en: "Group warm-up" },
-      { t: "10:15", fr: "Départ des deux groupes", en: "Both groups set off" },
-      { t: "11:15", fr: "Café et étirements", en: "Coffee and stretching" },
-    ],
-    bring: { fr: ["Des baskets", "Une gourde"], en: ["Running shoes", "A water bottle"] },
-  },
-  {
-    id: "podcast-live", type: "podcast", status: "upcoming", date: "2027-01-28", photo: "mic", photo2: "stage",
-    title: { fr: "Podcast live #4", en: "Live podcast #4" },
-    short: { fr: "Un épisode enregistré devant vous, questions comprises.", en: "An episode recorded in front of you, questions included." },
-    place: { fr: "Campus partenaire, Paris 13e", en: "Partner campus, Paris 13th" }, time: "19:00 – 21:30", level: { fr: "Ouvert à tous", en: "Open to all" }, spots: 80,
-    desc: {
-      fr: "Assiste à l'enregistrement du 4e épisode de notre podcast. L'invité(e) sera annoncé(e) sur le WhatsApp. À la fin, trois Golden Tickets sont tirés au sort : une visite des bureaux de l'invité(e), petit-déjeuner compris.",
-      en: "Watch the recording of the 4th episode of our podcast. The guest will be announced on WhatsApp. At the end, three Golden Tickets are drawn: a visit to the guest's offices, breakfast included.",
-    },
-    program: [
-      { t: "19:00", fr: "Accueil", en: "Welcome" },
-      { t: "19:30", fr: "Enregistrement en public", en: "Live recording" },
-      { t: "20:30", fr: "Questions du public et tirage des Golden Tickets", en: "Audience Q&A and Golden Ticket draw" },
-    ],
-    bring: { fr: ["Une question qui te brûle les lèvres"], en: ["A burning question"] },
-  },
   {
     id: "escalade-novembre", type: "climb", status: "past", date: "2026-11-22", photo: "bouldering", photo2: "climbOutdoor", attendees: 34,
     title: { fr: "Bloc & IA", en: "Bouldering & AI" },
@@ -275,28 +128,10 @@ FAT.events = [
 ];
 
 FAT.team = [
-  { name: "Lou-Anne Lombart", role: { fr: "Présidente", en: "President" }, photo: "p5", bio: { fr: "Porte la vision et les partenariats stratégiques.", en: "Leads the vision and strategic partnerships." }, linkedin: "https://www.linkedin.com/in/lou-anne-lombart-1769261b3/" },
-  { name: "Quentin Bosseboeuf", role: { fr: "Vice-président", en: "Vice-president" }, photo: "p3", bio: { fr: "Anime la communauté et organise les rencontres.", en: "Runs the community and organises meetups." }, linkedin: "https://www.linkedin.com/in/quentin-bosseboeuf-581b37222/" },
-  { name: "Omar Zinelabidine", role: { fr: "Responsable partenariats", en: "Partnerships lead" }, photo: "p2", bio: { fr: "Construit les liens avec les entreprises et les institutions.", en: "Builds ties with companies and institutions." }, linkedin: "https://www.linkedin.com/in/omar-zinelabidine-756700131/" },
-  { name: "Benjamin Guichard", role: { fr: "Développement communauté", en: "Community growth" }, photo: "p6", bio: { fr: "Fait grandir la communauté, en ligne et en vrai.", en: "Grows the community, online and offline." }, linkedin: "#" },
-];
-
-FAT.episodes = [
-  { n: 3, guest: "Inès Benali", role: { fr: "CTO, Atelier Quantique", en: "CTO, Atelier Quantique" }, photo: "p8", duration: 58, date: "2026-11-12",
-    title: { fr: "Du labo à la start-up", en: "From the lab to the start-up" },
-    text: { fr: "Comment passer d'une thèse en IA à une entreprise qui recrute 40 personnes.", en: "How to go from an AI PhD to a company hiring 40 people." } },
-  { n: 2, guest: "Hugo Lefèvre", role: { fr: "Avocat et fondateur, LexIA", en: "Lawyer and founder, LexIA" }, photo: "p6", duration: 47, date: "2026-10-08",
-    title: { fr: "L'IA va-t-elle remplacer les juristes ?", en: "Will AI replace lawyers?" },
-    text: { fr: "Un avocat qui code nous explique pourquoi le droit est le terrain de jeu idéal pour l'IA.", en: "A lawyer who codes explains why law is the perfect playground for AI." } },
-  { n: 1, guest: "Claire Martin", role: { fr: "CEO, Nova Santé", en: "CEO, Nova Santé" }, photo: "p1", duration: 52, date: "2026-09-10",
-    title: { fr: "Construire une pépite IA depuis Paris", en: "Building an AI gem from Paris" },
-    text: { fr: "Lever des fonds, recruter, rester en France : le parcours sans filtre d'une fondatrice.", en: "Raising money, hiring, staying in France: a founder's unfiltered journey." } },
-];
-
-FAT.testimonials = [
-  { name: "Sarah", role: { fr: "Data analyst", en: "Data analyst" }, photo: "p4", quote: { fr: "Je suis venue pour un run, je suis restée pour les gens. J'ai trouvé mon job actuel grâce au groupe.", en: "I came for a run and stayed for the people. I found my current job through the group." } },
-  { name: "Karim", role: { fr: "Étudiant en droit", en: "Law student" }, photo: "p2", quote: { fr: "Je ne code pas, et pourtant personne ne m'a jamais fait sentir que je n'avais pas ma place.", en: "I don't code, and yet nobody ever made me feel I didn't belong." } },
-  { name: "Julie", role: { fr: "Boulangère et fan de LLM", en: "Baker and LLM fan" }, photo: "p7", quote: { fr: "Les afterworks sont les seuls endroits où je peux parler de prompts et de levain le même soir.", en: "The afterworks are the only place I can talk prompts and sourdough on the same night." } },
+  { name: "Lou-Anne Lombart", role: { fr: "Présidente", en: "President" }, bio: { fr: "Porte la vision et les partenariats stratégiques.", en: "Leads the vision and strategic partnerships." }, linkedin: "https://www.linkedin.com/in/lou-anne-lombart-1769261b3/" },
+  { name: "Quentin Bosseboeuf", role: { fr: "Vice-président", en: "Vice-president" }, bio: { fr: "Anime la communauté et organise les rencontres.", en: "Runs the community and organises meetups." }, linkedin: "https://www.linkedin.com/in/quentin-bosseboeuf-581b37222/" },
+  { name: "Omar Zinelabidine", role: { fr: "Responsable partenariats", en: "Partnerships lead" }, bio: { fr: "Construit les liens avec les entreprises et les institutions.", en: "Builds ties with companies and institutions." }, linkedin: "https://www.linkedin.com/in/omar-zinelabidine-756700131/" },
+  { name: "Benjamin Guichard", role: { fr: "Développement communauté", en: "Community growth" }, bio: { fr: "Fait grandir la communauté, en ligne et en vrai.", en: "Grows the community, online and offline." }, linkedin: "#" },
 ];
 
 FAT.faq = [
@@ -313,13 +148,3 @@ FAT.steps = [
   { title: { fr: "Présente-toi", en: "Say hi" }, text: { fr: "Ton prénom, ce que tu fais, ce qui te passionne dans l'IA.", en: "Your name, what you do, what excites you about AI." } },
   { title: { fr: "Viens au prochain event", en: "Come to the next event" }, text: { fr: "Run, afterwork, padel… choisis ton terrain.", en: "Run, afterwork, padel… pick your playground." } },
 ];
-
-FAT.timeline = [
-  { date: { fr: "Juin 2026", en: "June 2026" }, text: { fr: "Soirée de lancement sur une péniche : 120 personnes.", en: "Launch party on a barge: 120 people." } },
-  { date: { fr: "Sept. 2026", en: "Sept. 2026" }, text: { fr: "Premier run club et premier épisode du podcast.", en: "First run club and first podcast episode." } },
-  { date: { fr: "Nov. 2026", en: "Nov. 2026" }, text: { fr: "Première sortie escalade. Le cap des 200 membres est franchi.", en: "First climbing session. We pass 200 members." } },
-  { date: { fr: "Déc. 2026", en: "Dec. 2026" }, text: { fr: "Premier tournoi de padel.", en: "First padel tournament." } },
-  { date: { fr: "2027", en: "2027" }, text: { fr: "Nouvelles villes, et faire rayonner l'IA française à l'international.", en: "New cities, and taking French AI talent international." } },
-];
-
-FAT.partners = ["Lumen", "Quanta", "Octave", "Nébula", "Pixelle", "Cobalt", "Aurore", "Vertex", "Parsec", "Canopée"];
