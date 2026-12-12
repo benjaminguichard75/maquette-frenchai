@@ -7,7 +7,7 @@
   F.L = (v) => (v && typeof v === "object" && ("fr" in v || "en" in v) ? v[F.lang] ?? v.fr : v);
   F.t = (k) => F.ui[F.lang][k] ?? k;
   /* Placeholder photos are bundled locally (assets/photos/<key>.jpg); w/h args kept for call compatibility */
-  F.img = (key) => `../assets/photos/${key}.jpg`;
+  F.img = (key) => `assets/photos/${key}.jpg`;
   F.type = (t) => F.L(F.types[t]);
   F.esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 

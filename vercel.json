@@ -1,5 +1,5 @@
 {
-  "rewrites": [
-    { "source": "/", "destination": "/m11-orbit-v2/index.html" }
+  "redirects": [
+    { "source": "/m11-orbit-v2/index.html", "destination": "/", "permanent": false }
   ]
 }
