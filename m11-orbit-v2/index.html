@@ -218,7 +218,7 @@ footer a:hover{color:var(--fg)}
   .stats,.team{grid-template-columns:repeat(2,minmax(0,1fr))}.vals{grid-template-columns:1fr}.vals>:last-child{grid-column:auto}
   .mem h3{font-size:15px;overflow-wrap:break-word}.mem .c p{overflow-wrap:break-word}
   .phead h1,.dhero h1{letter-spacing:-.025em}
-  .dbody .glass[style*="padding:36px"]{padding:24px!important}.prog div{padding:14px 16px;gap:14px}.prog b{min-width:50px}
+  .prog div{padding:14px 16px;gap:14px}.prog b{min-width:50px}
   .facts span{white-space:nowrap}.facts b{min-width:0;overflow-wrap:anywhere;text-align:right}.dbody{grid-template-columns:minmax(0,1fr)}.chip b{white-space:nowrap}
   .poster .pc{width:min(300px,78%)}.pc h4{font-size:22px;overflow-wrap:break-word}
 }
@@ -235,7 +235,7 @@ footer a:hover{color:var(--fg)}
 .hch{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
 .hch a{transition:.3s}.hch a:hover{color:var(--fg)}
 .hcar .tl{padding:8px 2px 14px;margin:-8px -2px 0;scroll-padding-left:2px}
-.hev{--ch:clamp(168px,calc(100vh - 545px),380px);flex:1 0 270px;position:relative;isolation:isolate;min-height:var(--ch);color:#fff;background:rgba(3,6,15,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.hev{--ch:clamp(168px,calc(100vh - 571px),380px);flex:1 0 270px;position:relative;isolation:isolate;min-height:var(--ch);color:#fff;background:rgba(3,6,15,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
 .hev .ph{position:absolute;inset:0;height:auto;z-index:-1;opacity:.62;filter:saturate(.5);transition:opacity .45s,filter .45s}
 .hev .ph img{transform:scale(1.1);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 .hev .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,6,15,.38),rgba(3,6,15,.04) 40%,rgba(3,6,15,.86))}
@@ -272,7 +272,7 @@ nav.n a:hover{transform:translateY(-1px)}
 .tabbar{display:none}
 .burger{display:none!important}
 @media(max-width:960px){
-  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;z-index:45;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:26px;background:rgba(var(--bgr),.82);box-shadow:0 20px 50px -18px rgba(0,0,0,.6)}
+  .tabbar{display:grid;grid-template-columns:repeat(var(--n,5),1fr);position:fixed;z-index:45;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:26px;background:rgba(var(--bgr),.82);box-shadow:0 20px 50px -18px rgba(0,0,0,.6)}
   .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;border-radius:20px;color:var(--mute);font:500 10px/1.1 "Poppins";min-width:0;transition:color .25s,background .25s,transform .2s}
   .tabbar a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -286,11 +286,11 @@ nav.n a:hover{transform:translateY(-1px)}
   .chip{font-size:12px;margin-bottom:14px;padding:6px 12px 6px 6px;max-width:100%}.chip a{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .hcar{margin-top:22px;padding-right:0}
   .hcar .tl{padding-right:20px;scroll-padding-left:2px}
-  .hev{--ch:clamp(136px,calc(100svh - 500px),300px);flex:0 0 74vw}.hev .c{padding:14px 16px 16px}.hev .row{padding-bottom:14px}
+  .hev{--ch:clamp(136px,calc(100svh - 523px),300px);flex:0 0 74vw}.hev .c{padding:14px 16px 16px}.hev .row{padding-bottom:14px}
   .hev h3{font-size:17px}
   #pop{display:none}
 }
-@media(max-width:380px){.hero{padding-top:84px}.hero p{font-size:14px}.hch{flex-wrap:nowrap}.hch .lbl{letter-spacing:.12em;white-space:nowrap;font-size:10px}.hcar{margin-top:16px}.hev{--ch:clamp(124px,calc(100svh - 470px),280px)}}
+@media(max-width:380px){.hero{padding-top:84px}.hero p{font-size:14px}.hch{flex-wrap:nowrap}.hch .lbl{letter-spacing:.12em;white-space:nowrap;font-size:10px}.hcar{margin-top:16px}.hev{--ch:clamp(124px,calc(100svh - 492px),280px)}}
 @media(max-width:520px){.lfull{display:none}.lmark{display:flex}.logo .lmark img{height:28px}}
 
 /* ===== Partenaires : deux bandeaux défilants en sens opposés ===== */
@@ -338,7 +338,6 @@ a.pt:hover{transform:translateY(-6px) scale(1.06) rotate(-1.5deg);box-shadow:0 2
   .tabbar{background:rgba(var(--bgr),.95);backdrop-filter:none;-webkit-backdrop-filter:none}
   .aurora{animation:none}
   .phead{padding:116px 0 40px}
-  .prow{gap:14px}.prow .pt{width:104px}.prow figcaption{font-size:11px;max-width:104px;text-align:center}
   .sc{height:100svh;padding:76px 0 96px}.sc:nth-child(2) .scard{margin-top:16px}.sc:nth-child(3) .scard{margin-top:32px}
 }
 @media(max-width:520px){
@@ -349,7 +348,7 @@ a.pt:hover{transform:translateY(-6px) scale(1.06) rotate(-1.5deg);box-shadow:0 2
   .scard{padding:24px;border-radius:24px}.scard h2{font-size:clamp(25px,7.4vw,30px);margin-top:14px}
   .lang button{padding:9px 9px}
 }
-@media(min-width:961px) and (max-height:660px){.hcta{display:none}.hero{padding-top:98px}.hcar{margin-top:20px}}
+@media(min-width:961px) and (max-height:660px){.hcta{display:none}.hero{padding-top:98px}.hcar{margin-top:20px}.hev{--ch:clamp(150px,calc(100vh - 571px),380px)}}
 @media(prefers-reduced-motion:reduce){.ptrack{animation:none}.pband{overflow-x:auto}.dot,.aurora,.wave i,.btn:after{animation:none!important;transition:none!important}[data-reveal]{opacity:1;transform:none;filter:none;transition:none}}
 
 .ep .epv{display:grid;place-items:center;font-size:44px;color:#fff;background:radial-gradient(80% 80% at 30% 20%,rgba(var(--c1r),.75),transparent 70%),radial-gradient(70% 70% at 80% 90%,rgba(var(--c3r),.55),transparent 70%),rgba(var(--fgr),.05)}
@@ -361,19 +360,56 @@ a.pt:hover{transform:translateY(-6px) scale(1.06) rotate(-1.5deg);box-shadow:0 2
 .ptop .plbl{margin-bottom:8px}
 .ptop .pt{width:150px;height:76px;padding:11px 16px;border-radius:18px;margin-right:18px}
 .stack{padding-top:2vh}
-.ptabs{margin:0}
-.pwrap .prow{display:none;gap:18px 22px}
-.pwrap[data-show=a] .pa,.pwrap[data-show=e] .pe{display:flex;animation:pin .5s cubic-bezier(.2,.8,.2,1)}
-@keyframes pin{from{opacity:0;transform:translateY(14px)}}
-.pwrap{min-height:150px}
-.pwrap .pt{width:196px;height:104px}
-.pwrap figure{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-@media(min-width:961px){.pwrap .pe{flex-wrap:nowrap}.pwrap .pe figure{flex:1 1 0;min-width:0}.pwrap .pe .pt{width:100%;height:auto;aspect-ratio:17/9;padding:12px 16px}}
-.pwrap figure:hover{transform:translateY(-4px)}
-.pwrap figcaption{color:var(--soft)}
-@media(max-width:960px){.ptop{padding:0 0 16px}.ptop .pt{width:118px;height:62px;margin-right:12px;padding:9px 12px;border-radius:15px}
-  .pwrap .prow{gap:14px}.pwrap .pt{width:calc((100vw - 64px - 28px)/3);height:auto;aspect-ratio:16/10;padding:8px 10px}.pwrap figure{min-width:0}.pwrap figcaption{max-width:calc((100vw - 64px - 28px)/3)}
-  .ptabs{width:100%;justify-content:center}}
+
+/* ===== Un seul bandeau partenaires : chaque logo une seule fois à l'écran ===== */
+.pdup{display:flex}
+.ptop .ptrack{animation-duration:66s}
+.ptop .pt{margin-right:30px}
+.ptop .pband{padding:12px 0 16px}
+@media(max-width:960px){.ptop{padding:0 0 16px}.ptop .pt{width:118px;height:62px;margin-right:18px;padding:9px 12px;border-radius:15px}}
+/* écran plus large que la série de logos : rangée fixe, sans copie */
+@media(min-width:1700px){.ptop .pband{-webkit-mask-image:none;mask-image:none}.ptop .ptrack{animation:none;width:auto;justify-content:center}.ptop .pdup{display:none}.ptop .pt:last-child{margin-right:0}}
+@media(prefers-reduced-motion:reduce){.pdup{display:none}}
+/* ===== Rythme vertical et marges communs à toutes les pages ===== */
+:root{--sy:clamp(56px,7.5vw,104px);--hy:clamp(22px,3vw,40px);--pad:clamp(22px,3.2vw,36px)}
+.sec{padding:var(--sy) 0}
+.sec+.sec{padding-top:0}
+.gap{height:var(--sy)}
+.stack{padding-bottom:0}
+.th{margin-bottom:var(--hy);gap:16px 30px}
+.phead{padding:clamp(116px,13vw,168px) 0 clamp(32px,4vw,56px)}
+.dhero{padding:clamp(116px,12vw,156px) 0 clamp(28px,3.4vw,48px)}
+footer{margin-top:0;padding:clamp(48px,6vw,80px) 0 40px}
+.filters{margin:clamp(32px,4vw,52px) 0 24px}
+.story{padding:clamp(24px,4vw,50px);font-size:clamp(17px,1.8vw,24px);color:var(--soft2)}
+.dph{height:clamp(220px,36vw,460px);overflow:hidden;margin-bottom:16px}
+.dbody{gap:16px}
+.dcard{padding:var(--pad);margin-bottom:16px}.dcard:last-child{margin-bottom:0}
+.facts,.form{padding:var(--pad)}
+.note{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;padding:var(--pad)}
+.note p{margin-top:10px;max-width:640px;color:var(--soft2);font-size:clamp(16px,1.5vw,19px)}
+.note .btn{flex:none}
+.bento .t4,.bento .t5,.bento .t6{grid-column:span 2}
+/* Date pas encore validée : inscription fermée, clairement non cliquable */
+.btn.off{background:rgba(var(--fgr),.05);color:var(--soft);box-shadow:0 0 0 1px var(--edge) inset;border:0;cursor:not-allowed;pointer-events:none;background-image:repeating-linear-gradient(135deg,transparent 0 9px,rgba(var(--fgr),.035) 9px 18px)}
+.btn.off:after{display:none}
+.btn svg,.closed svg{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.regw{display:grid;gap:10px;margin-top:24px}.regw .btn{justify-content:center;width:100%;text-align:center}
+.regn{font-size:13px;color:var(--mute);margin-top:12px}
+.closed{display:flex;align-items:center;gap:7px;margin-top:14px;padding-top:12px;border-top:1px solid var(--edge);font:500 12px "Poppins";color:var(--mute)}
+.pp-a .btn.off{padding:10px 14px}
+.facts .regw{display:grid;border:0;padding:0}
+.dcard.dph2{padding:0;overflow:hidden;height:clamp(180px,24vw,300px)}
+@media(max-width:960px){.filters{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filters button{flex:none}
+  .note .btn{width:100%;justify-content:center}.tabbar a{font-size:9.5px}}
+.note .lbl{display:block;line-height:1.7}
+@media(max-width:520px){.ptop .plbl{letter-spacing:.14em;font-size:10px;white-space:nowrap}}
+/* titres de page : la ligne laisse la place aux accents des capitales (É) sous le libellé */
+.phead .lbl{display:block}
+.phead h1{line-height:1.02;padding-top:.14em}
+@media(max-width:520px){.phead h1{font-size:12.4vw}}
+.vals>:last-child{grid-column:auto}
+.bento.n5 .t4,.bento.n5 .t5{grid-column:span 3}
 </style>
 </head>
 <body>
@@ -383,6 +419,11 @@ a.pt:hover{transform:translateY(-6px) scale(1.06) rotate(-1.5deg);box-shadow:0 2
 <script src="../shared/core.js"></script>
 <script>
 const {L,t,img}=FAT;
+/* Podcast set aside for now: switch to true to bring back the page, its links and its mentions */
+const PODCAST=false;
+if(!PODCAST){const nav0=FAT.nav;FAT.nav=()=>nav0().filter(n=>n.name!=="podcast");delete FAT.types.podcast;FAT.formats=FAT.formats.filter(f=>f.type!=="podcast");
+  ["fr","en"].forEach(l=>FAT.ui[l].subjects=FAT.ui[l].subjects.filter(x=>!/podcast/i.test(x)));
+  FAT.faq.forEach(f=>{if(/partenaire/.test(f.q.fr))f.a={fr:"Oui : accueillir un événement ou soutenir la communauté. Contacte-nous.",en:"Yes: host an event or support the community. Get in touch."}});}
 FAT.ui.fr.nav_about="Qui sommes-nous";FAT.ui.en.nav_about="About us";
 /* m10-only clean-up of the shared mock data: no invented attendance figures or head counts */
 FAT.events.forEach(e=>{delete e.attendees});
@@ -392,109 +433,114 @@ patch("afterwork-octobre",{short:{fr:"Une terrasse, des passionnés, la tête da
 patch("afterwork-septembre",{desc:{fr:"Un rooftop pour lancer la saison.",en:"A rooftop to kick off the season."}});
 patch("run-seine",{desc:{fr:"Le premier run club, de Concorde à Bercy.",en:"The first run club, from Concorde to Bercy."}});
 patch("lancement",{desc:{fr:"Une péniche pour fêter la naissance de l'association.",en:"A barge to celebrate the birth of the association."}});
-patch("podcast-live",{title:{fr:"Podcast live",en:"Live podcast"},desc:{fr:"Assiste à l'enregistrement d'un épisode de notre podcast. L'invité(e) sera annoncé(e) sur le WhatsApp. À la fin, des Golden Tickets sont à gagner : une visite des bureaux de l'invité(e), petit-déjeuner compris.",en:"Watch the recording of an episode of our podcast. The guest will be announced on WhatsApp. At the end, Golden Tickets are up for grabs: a visit to the guest's offices, breakfast included."}});
-/* An event leaves "upcoming" once its date (or the end of its date window) has passed */
-const evEnd=e=>{const d=FAT.parse(e.date||(e.window&&e.window[1])||"2100-01-01");d.setHours(23,59,59);return d};
-const evStart=e=>{let d;if(e.date)d=FAT.parse(e.date);else if(e.window){const a=FAT.parse(e.window[0]),b=FAT.parse(e.window[1]);d=new Date((a.getTime()+b.getTime())/2);}else d=FAT.parse("2100-01-01");d.setHours(parseInt(e.time)||10,0,0,0);return d};
-const isUp=e=>e.status==="upcoming"&&evEnd(e)>=new Date();
-FAT.upcoming=()=>{const u=FAT.events.filter(isUp);return u.length?u:FAT.events.filter(e=>e.status==="upcoming")};
-FAT.past=()=>FAT.events.filter(e=>!FAT.upcoming().includes(e));
+/* No date is set yet: the three next formats are shown as "coming soon", without invented place, time or capacity */
+FAT.types.cowork={fr:"Coworking",en:"Coworking"};
+const SOON=[
+{id:"padel",type:"padel",photo:"padel",photo2:"padelCourt",title:{fr:"Padel",en:"Padel"},short:{fr:"Des matchs en double pour mélanger les profils, débutants bienvenus.",en:"Doubles matches to mix people up, beginners welcome."},desc:{fr:"Des matchs en double avec des équipes mélangées, pour rencontrer du monde autrement que derrière un écran. Pas besoin d'avoir déjà joué.",en:"Doubles matches with mixed teams, to meet people somewhere other than behind a screen. No need to have played before."}},
+{id:"afterwork",type:"afterwork",photo:"bar",photo2:"friends",title:{fr:"Afterwork",en:"Afterwork"},short:{fr:"Un verre, des experts et des curieux de l'IA, et des échanges qui comptent.",en:"A drink, AI experts and the AI-curious, and conversations that matter."},desc:{fr:"Le rendez-vous pour rencontrer la communauté : nouveaux et habitués, tous parcours confondus. Zéro badge, zéro pitch forcé, juste l'envie d'échanger.",en:"The place to meet the community: newcomers and regulars, from every background. No badges, no forced pitching, just the urge to talk."}},
+{id:"coworking",type:"cowork",photo:"coworking",photo2:"office",title:{fr:"Coworking IA Chill",en:"Chill AI Coworking"},short:{fr:"On pose nos laptops au même endroit et on avance ensemble, sans pression.",en:"We bring our laptops to the same place and make progress together, no pressure."},desc:{fr:"Une session de travail détendue : chacun avance sur son projet, on s'entraide, on partage ses astuces et ses outils IA. Viens avec ce sur quoi tu bosses en ce moment.",en:"A relaxed work session: everyone moves their own project forward, we help each other and share AI tips and tools. Bring whatever you are working on right now."}}
+].map(e=>({status:"upcoming",date:null,...e}));
+FAT.events=[...SOON,...FAT.events.filter(e=>e.status==="past")];
+const soonLbl=()=>L({fr:"Date à venir",en:"Date coming soon"});
+const closedLbl=()=>L({fr:"Inscriptions pas encore ouvertes",en:"Sign-ups not open yet"});
+const closedNote=()=>L({fr:"Les inscriptions ouvriront dès que la date sera validée. L'annonce se fait d'abord sur le groupe WhatsApp.",en:"Sign-ups open as soon as the date is confirmed. It is announced first in the WhatsApp group."});
+const regBlock=(e,sm)=>e.date?`<a class="btn${sm?" sm":""} reg" href="${FAT.whatsapp}" target="_blank" rel="noopener">${t("register")} ↗</a>`:`<span class="btn${sm?" sm":""} off reg" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>${closedLbl()}</span>`;
+FAT.evDate=(e,o)=>e.date?FAT.fmt(e.date,o):soonLbl();
+const FORD=["afterwork","padel","cowork","run","climb","podcast"];
+FAT.formats=[...FAT.formats,{type:"cowork",photo:"coworking",text:{fr:"On pose nos laptops au même endroit : chacun avance sur son projet, on s'entraide, sans pression.",en:"We bring our laptops to the same place: everyone works on their project and we help each other, no pressure."}}].sort((a,b)=>FORD.indexOf(a.type)-FORD.indexOf(b.type));
+FAT.formats.forEach(f=>{if(["afterwork","padel","cowork"].includes(f.type))f.freq={fr:"Bientôt",en:"Coming soon"};if(f.type==="podcast")f.text={fr:"Un fondateur ou une dirigeante répond aux questions de la communauté, enregistré en public.",en:"A founder or executive answers the community's questions, recorded live."};if(f.type==="padel")f.text={fr:"Des matchs de padel en double, débutants bienvenus.",en:"Doubles padel matches, beginners welcome."}});
 const TIMELINE=[
 {date:{fr:"Juin 2026",en:"June 2026"},text:{fr:"Soirée de lancement sur une péniche.",en:"Launch party on a barge."}},
-{date:{fr:"Sept. 2026",en:"Sept. 2026"},text:{fr:"Premier run club et premier épisode du podcast.",en:"First run club and first podcast episode."}},
+{date:{fr:"Sept. 2026",en:"Sept. 2026"},text:PODCAST?{fr:"Premier run club et premier épisode du podcast.",en:"First run club and first podcast episode."}:{fr:"Premier run club.",en:"First run club."}},
 {date:{fr:"Nov. 2026",en:"Nov. 2026"},text:{fr:"Première sortie escalade.",en:"First climbing session."}},
-{date:{fr:"Déc. 2026",en:"Dec. 2026"},text:{fr:"Premier tournoi de padel.",en:"First padel tournament."}},
+{date:{fr:"Bientôt",en:"Coming soon"},text:{fr:"Padel, afterwork et Coworking IA Chill.",en:"Padel, afterwork and Chill AI Coworking."}},
 {date:{fr:"2027",en:"2027"},text:{fr:"Nouvelles villes, et porter la voix des jeunes talents français de l'IA à l'international.",en:"New cities, and carrying the voice of young French AI talent abroad."}}];
 /* Real partners and board photos, taken from frenchaitalents.org */
 const PART="../assets/partners/";
 const PARTNERS=[
 {n:"Craft AI",f:"craft-ai.jpg",h:"https://www.craft.ai/",z:1.5},{n:"Fundora",f:"fundora.jpg",h:"https://www.fundora.fr/",bg:"#1C33FF",full:1},{n:"IESF",f:"iesf.jpg",h:"https://www.iesf.fr/",z:1.12},
-{n:"Jimini",f:"jimini.png",h:"https://www.jimini.ai/",z:.82},{n:"MILO",f:"milo.webp",h:"https://milo-project.fr",bg:"#0B1020"},{n:"BlackBox",f:"blackbox.webp",h:"https://bxbx.io",z:1.35},{n:"Fidal Avocats",f:"fidal-avocats.webp",h:"https://www.fidal.com/",z:1.2}];
-const ASSOS=[{n:"Assas Legal Innovation",f:"assas-legal.webp",z:1.5},{n:"Assas Lab'",f:"assas-lab.png",full:1},{n:"Start In Assas",f:"start-in-assas.png",bg:"#01A49D",full:1}];
+{n:"Jimini",f:"jimini.png",h:"https://www.jimini.ai/",z:.82},{n:"MILO",f:"milo.webp",h:"https://withmilo.fr/",bg:"#0B1020"},{n:"BlackBox",f:"blackbox.webp",z:1.35},{n:"Fidal Avocats",f:"fidal-avocats.webp",h:"https://www.fidal.com/",z:1.2}];
+const ASSOS=[{n:"Assas Legal",f:"assas-legal.webp",z:1.5},{n:"Assas Lab",f:"assas-lab.png",full:1},{n:"Start In Assas",f:"start-in-assas.png",bg:"#01A49D",full:1}];
 const TEAMPH={"Lou-Anne Lombart":"pdp_lou-anne","Quentin Bosseboeuf":"pdp_quentin","Omar Zinelabidine":"pdp_omar"};
 const memPh=m=>TEAMPH[m.name]?`../assets/team/${TEAMPH[m.name]}.jpeg`:"";
 const ptile=(x,dup)=>`<${x.h?`a href="${x.h}" target="_blank" rel="noopener"${dup?` tabindex="-1" aria-hidden="true"`:""}`:`span${dup?` aria-hidden="true"`:""}`} class="pt${x.full?" full":""}" style="${x.bg?`background:${x.bg}`:""}" title="${x.n}"><img src="${PART+x.f}" alt="${dup?"":x.n}" loading="lazy" style="${x.z?`transform:scale(${x.z})`:""}"></${x.h?"a":"span"}>`;
-const band=list=>{const reps=Math.ceil(12/list.length),half=d=>Array(reps).fill(list).flat().map((x,i)=>ptile(x,d||i>=list.length)).join("");return `<div class="pband"><div class="ptrack">${half(0)}${half(1)}</div></div>`};
-const ptop=()=>`<section class="ptop"><div class="w"><p class="lbl plbl">${L({fr:"Nos entreprises partenaires",en:"Our partner companies"})}</p></div>${band(PARTNERS)}</section>`;
-const pgrid=list=>list.map(x=>`<figure>${ptile(x)}<figcaption>${x.n}</figcaption></figure>`).join("");
-const partners=()=>`<section class="psec"><div class="w"><div class="th" style="margin-bottom:26px"><h2>${L({fr:"Ils avancent <span class='grad'>avec nous</span>",en:"They move forward <span class='grad'>with us</span>"})}</h2><div class="filters glass ptabs" role="tablist"><button role="tab" data-ptab="a" class="is-active" aria-selected="true">${L({fr:"Associations",en:"Associations"})} · ${ASSOS.length}</button><button role="tab" data-ptab="e" aria-selected="false">${L({fr:"Entreprises",en:"Companies"})} · ${PARTNERS.length}</button></div></div>
-<div class="pwrap" data-show="a"><div class="prow pa">${pgrid(ASSOS)}</div><div class="prow pe">${pgrid(PARTNERS)}</div></div></div></section>`;
+const ALLP=[...PARTNERS,...ASSOS];
+const ptop=()=>`<section class="ptop"><div class="w"><p class="lbl plbl">${L({fr:"Entreprises & associations partenaires",en:"Partner companies & associations"})}</p></div><div class="pband"><div class="ptrack">${ALLP.map(x=>ptile(x)).join("")}<span class="pdup" aria-hidden="true">${ALLP.map(x=>ptile(x,1)).join("")}</span></div></div></section>`;
 /* m10-only copy built on the team's "Notre force" values */
 const V={
 values:[
 {icon:"✦",title:{fr:"L'IA",en:"AI"},text:{fr:"Notre point commun. On en parle, on la teste, on la comprend ensemble.",en:"Our common ground. We talk about it, try it and make sense of it together."}},
+{icon:"◆",title:{fr:"Expertise",en:"Expertise"},text:{fr:"Chercheurs, ingénieurs, juristes, entrepreneurs : celles et ceux qui pratiquent l'IA au quotidien partagent ce qu'ils savent.",en:"Researchers, engineers, lawyers, founders: those who work with AI every day share what they know."}},
 {icon:"∞",title:{fr:"Lien humain",en:"Human connection"},text:{fr:"L'IA se vit derrière un écran. Nous, on préfère se voir en vrai.",en:"AI lives behind screens. We'd rather meet in person."}},
 {icon:"⇄",title:{fr:"Entraide",en:"Mutual help"},text:{fr:"Un job, un conseil, un prompt : ici, on partage.",en:"A job, advice, a prompt: here, we share."}},
 {icon:"⋈",title:{fr:"Réseau",en:"Network"},text:{fr:"Des rencontres qui comptent, à Paris et bien au-delà.",en:"Connections that matter, in Paris and beyond."}},
-{icon:"◐",title:{fr:"Multidisciplinaire",en:"Multidisciplinary"},text:{fr:"Devs, juristes, designers, étudiants : c'est le mélange qui fait notre force.",en:"Developers, lawyers, designers, students: the mix is our strength."}},
-{icon:"?",title:{fr:"Curiosité",en:"Curiosity"},text:{fr:"Pas de diplôme requis, pas de niveau minimum. Juste l'envie d'apprendre.",en:"No degree required, no minimum level. Just the urge to learn."}},
+{icon:"◐",title:{fr:"Multidisciplinaire",en:"Multidisciplinary"},text:{fr:"Ingénieurs, juristes, designers, chercheurs, étudiants : la diversité des regards fait notre force.",en:"Engineers, lawyers, designers, researchers, students: the diversity of perspectives is our strength."}},
+{icon:"?",title:{fr:"Curiosité",en:"Curiosity"},text:{fr:"Aucun niveau requis : l'envie de comprendre suffit.",en:"No level required: wanting to understand is enough."}},
 {icon:"↗",title:{fr:"Porter la voix",en:"Raising our voice"},text:{fr:"Faire entendre les jeunes talents français de l'IA, ici et à l'international.",en:"Making young French AI talent heard, at home and abroad."}}],
-story:{fr:"Tout est parti d'un constat : les curieux de l'IA sont partout, mais ils ne se croisent jamais. La juriste qui automatise ses contrats ne rencontre pas le dev qui entraîne des modèles, ni le prof qui teste l'IA en classe. En 2026, une bande d'amis a créé French AI Talents pour les réunir : une asso gratuite et ouverte à tous, où l'on mélange les parcours, où l'on s'entraide et où l'on tisse des liens en vrai, autour d'un run, d'un mur d'escalade ou d'un verre. Avec une ambition : porter ensemble la voix des talents français de l'IA.",en:"It started with one observation: people curious about AI are everywhere, but they never meet. The lawyer automating contracts never meets the developer training models, or the teacher trying AI in class. In 2026, a group of friends founded French AI Talents to bring them together: a free association, open to all, where backgrounds mix, people help each other and real connections form, over a run, a climbing wall or a drink. With one ambition: to carry the voice of French AI talent, together."},
-pitch:{fr:"French AI Talents réunit à Paris les curieux de l'IA de toutes disciplines pour créer du lien, s'entraider et porter la voix des jeunes talents français.",en:"French AI Talents brings together in Paris people curious about AI from every discipline, to connect, help each other and carry the voice of young French talent."},
-mission:{fr:"Réunir les curieux de l'IA de tous horizons, créer du lien en vrai à Paris, s'entraider et porter la voix des talents français de l'IA.",en:"Bringing together people curious about AI from every background, building real connections in Paris, helping each other and carrying the voice of French AI talent."},
+story:{fr:"Tout est parti d'un constat : celles et ceux qui font l'IA et celles et ceux qui veulent la comprendre ne se croisent jamais. La juriste qui automatise ses contrats ne rencontre pas l'ingénieur qui entraîne des modèles, ni l'enseignant qui teste l'IA en classe. French AI Talents est née en 2026 pour les réunir : une association gratuite et ouverte, où experts et curieux de toutes disciplines partagent leurs savoirs, s'entraident et se rencontrent en vrai. Avec une ambition : porter ensemble la voix des jeunes talents français de l'IA.",en:"It started with one observation: the people who build AI and the people who want to understand it never meet. The lawyer automating contracts never meets the engineer training models, or the teacher trying AI in class. French AI Talents was founded in 2026 to bring them together: a free, open association where experts and the curious from every discipline share what they know, help each other and meet in person. With one ambition: to carry the voice of young French AI talent, together."},
+pitch:{fr:"French AI Talents réunit à Paris experts et curieux de l'IA, toutes disciplines confondues, pour partager les savoirs, s'entraider et porter la voix des jeunes talents français.",en:"French AI Talents brings together in Paris AI experts and the AI-curious, from every discipline, to share knowledge, help each other and carry the voice of young French talent."},
+mission:{fr:"Réunir experts et curieux de l'IA, de toutes les disciplines, pour partager les savoirs, s'entraider et porter la voix des jeunes talents français.",en:"Bringing together AI experts and the AI-curious, from every discipline, to share knowledge, help each other and carry the voice of young French talent."},
 faq:[...FAT.faq.slice(0,2),{q:{fr:"Je ne suis pas dans la tech, c'est pour moi ?",en:"I'm not in tech, is this for me?"},a:{fr:"Carrément. Juristes, designers, profs, commerciaux, étudiants : c'est justement ce mélange de parcours qui fait la richesse des échanges.",en:"Absolutely. Lawyers, designers, teachers, salespeople, students: this mix of backgrounds is exactly what makes our conversations rich."}},...FAT.faq.slice(2)],
 steps:FAT.steps.map((s,i)=>i===1?{title:s.title,text:{fr:"Ton prénom, ton parcours, ce qui te rend curieux dans l'IA.",en:"Your name, your background, what makes you curious about AI."}}:s)};
+V.faq[1]={q:V.faq[1].q,a:{fr:"Non. La communauté réunit des experts qui pratiquent l'IA au quotidien et des personnes qui la découvrent : c'est ce mélange qui rend les échanges utiles.",en:"No. The community brings together experts who work with AI every day and people who are just discovering it: that mix is what makes the conversations useful."}};
 const logo=k=>`<img class="lgd" src="../assets/logo/${k}-dark.png" alt="French AI Talents"><img class="lgl" src="../assets/logo/${k}-light.png" alt="French AI Talents">`;
 const header=()=>`<header><div class="hd glass"><a class="logo" href="#home"><span class="lfull">${logo("logo-h")}</span><span class="lmark">${logo("mark")}</span></a><nav class="n">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}">${n.label}</a>`).join("")}</nav><div class="hr"><button class="tg" data-theme-toggle aria-label="${L({fr:"Changer de thème",en:"Toggle theme"})}"></button><span class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></span><a class="btn sm" href="${FAT.whatsapp}" target="_blank">${t("cta_join_short")}</a></div></div></header>`;
 const footer=()=>`<footer><div class="w g"><div><div class="flogo">${logo("logo")}</div><p style="color:var(--mute);margin-top:10px;max-width:380px">${L(V.mission)}</p></div><div><p class="lbl" style="margin-bottom:12px">Navigation</p>${FAT.nav().map(n=>`<a href="${n.href}">${n.label}</a>`).join("")}</div><div><p class="lbl" style="margin-bottom:12px">${t("follow")}</p><a href="${FAT.socials.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${FAT.socials.discord}" target="_blank" rel="noopener">Discord</a><a href="${FAT.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></div><div><p class="lbl" style="margin-bottom:12px">Contact</p><a href="mailto:${FAT.email}">${FAT.email}</a><a href="https://frenchaitalents.org/mentions-legales" target="_blank" rel="noopener">${t("legal")}</a><a href="https://frenchaitalents.org/politique-confidentialite" target="_blank" rel="noopener">${t("privacy")}</a></div></div><div class="w" style="margin-top:50px;color:var(--mute);font-size:13px">© 2026 French AI Talents · ${t("made_in")}</div></footer>`;
-const evc=e=>`<a class="evc glass" data-type="${e.type}"${FAT.upcoming().includes(e)?` data-pop="${e.id}"`:""} href="${FAT.link("event",e.id)}" data-reveal><div class="ph"><img src="${img(e.photo,640,380)}" alt=""><span class="badge">${FAT.type(e.type)}</span></div><div class="c"><span class="lbl">${FAT.evDate(e)}</span><h3>${L(e.title)}</h3><p class="meta">${FAT.evPlace(e)}${e.attendees?` · ${e.attendees} ${t("participants")}`:""}</p></div></a>`;
-const hev=(e,i)=>`<a class="evc hev glass" data-type="${e.type}" href="${FAT.link("event",e.id)}"><div class="ph"><img src="${img(e.photo,640,380)}" alt="" loading="lazy"></div><div class="c"><div class="row"><span class="badge">${FAT.type(e.type)}</span>${i===0?`<span class="nx"><span class="dot"></span>${L({fr:"Prochain",en:"Next"})}</span>`:""}</div><span class="lbl">${FAT.evDate(e)}</span><h3>${L(e.title)}</h3><p class="meta">${FAT.evPlace(e)}</p></div></a>`;
+const evc=e=>`<a class="evc glass" data-type="${e.type}"${FAT.upcoming().includes(e)?` data-pop="${e.id}"`:""} href="${FAT.link("event",e.id)}" data-reveal><div class="ph"><img src="${img(e.photo,640,380)}" alt=""><span class="badge">${FAT.type(e.type)}</span></div><div class="c"><span class="lbl">${FAT.evDate(e)}</span><h3>${L(e.title)}</h3><p class="meta">${e.date?FAT.evPlace(e):L(e.short)}</p>${e.date?"":`<p class="closed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>${closedLbl()}</p>`}</div></a>`;
+const hev=(e,i)=>`<a class="evc hev glass" data-type="${e.type}" href="${FAT.link("event",e.id)}"><div class="ph"><img src="${img(e.photo,640,380)}" alt="" loading="lazy"></div><div class="c"><div class="row"><span class="badge">${FAT.type(e.type)}</span><span class="nx"><span class="dot"></span>${FAT.evDate(e)}</span></div><h3>${L(e.title)}</h3><p class="meta">${L(e.short)}</p></div></a>`;
 const TABI={home:"M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",events:"M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",podcast:"M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4",about:"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.5a6 6 0 0 1 3.5 5.5",contact:"M3 6h18v12H3zM3 7l9 7 9-7"};
-const tabbar=()=>`<nav class="tabbar glass" aria-label="${L({fr:"Navigation principale",en:"Main navigation"})}">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}"${n.active?` aria-current="page"`:""} aria-label="${n.label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${TABI[n.name]}"/></svg><span>${n.name==="about"?L({fr:"Nous",en:"Us"}):n.name==="events"?"Agenda":n.label}</span></a>`).join("")}</nav>`;
-const join=()=>`<div class="join nlb glass glow" data-reveal><span class="lbl">Newsletter</span><h2>${L({fr:"Restez <span class='grad'>informés.</span>",en:"Stay in <span class='grad'>the loop.</span>"})}</h2>
+const tabbar=()=>`<nav class="tabbar glass" style="--n:${FAT.nav().length}" aria-label="${L({fr:"Navigation principale",en:"Main navigation"})}">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}"${n.active?` aria-current="page"`:""} aria-label="${n.label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${TABI[n.name]}"/></svg><span>${n.name==="about"?L({fr:"Nous",en:"Us"}):n.label}</span></a>`).join("")}</nav>`;
+const join=()=>`<div class="join nlb glass glow" data-reveal><span class="lbl">Newsletter</span><h2>${L({fr:"Reste <span class='grad'>informé.</span>",en:"Stay in <span class='grad'>the loop.</span>"})}</h2>
 <form class="nl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><input type="email" required placeholder="${L({fr:"ton@email.fr",en:"your@email.com"})}" aria-label="E-mail"><button class="btn">${L({fr:"S'abonner",en:"Subscribe"})} →</button><p data-thanks hidden class="grad">${L({fr:"Merci ! À très vite.",en:"Thanks! See you soon."})}</p></form>
-<p class="nld">${L({fr:"Reçois les invitations aux podcasts, aux événements et aux appels à contributions de la communauté French AI Talents.",en:"Get invitations to podcasts, events and community calls from French AI Talents."})}<small>${L({fr:"Un e-mail de temps en temps, désinscription en un clic.",en:"An occasional email, unsubscribe in one click."})}</small></p>
+<p class="nld">${L(PODCAST?{fr:"Reçois les invitations aux podcasts, aux événements et aux appels à contributions de la communauté French AI Talents.",en:"Get invitations to podcasts, events and community calls from French AI Talents."}:{fr:"Reçois les invitations aux événements et les appels à contributions de la communauté French AI Talents.",en:"Get invitations to events and community calls from French AI Talents."})}<small>${L({fr:"Un e-mail de temps en temps, désinscription en un clic.",en:"An occasional email, unsubscribe in one click."})}</small></p>
 <div class="soc"><a class="sp" href="${FAT.socials.linkedin}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M6.2 9.4h2.6V18H6.2zM7.5 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.6 9.4h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.6 0 3 1.7 3 3.9V18h-2.6v-4.3c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2V18h-2.6z"/></svg>LinkedIn</a><a class="sp" href="${FAT.socials.discord}" target="_blank" rel="noopener"><img src="../assets/social/discord.svg" alt="">Discord</a><a class="sp" href="${FAT.whatsapp}" target="_blank" rel="noopener"><img src="../assets/social/whatsapp.svg" alt="">WhatsApp</a></div>
-<div class="soc lk"><a class="sp" href="${FAT.link("about")}">${t("mission")}</a><a class="sp" href="${FAT.link("podcast")}">Podcast</a><a class="sp" href="${FAT.whatsapp}" target="_blank" rel="noopener">${L({fr:"Rejoindre la communauté",en:"Join the community"})} ↗</a></div></div>`;
+<div class="soc lk"><a class="sp" href="${FAT.link("about")}">${t("mission")}</a>${PODCAST?`<a class="sp" href="${FAT.link("podcast")}">Podcast</a>`:""}<a class="sp" href="${FAT.whatsapp}" target="_blank" rel="noopener">${L({fr:"Rejoindre la communauté",en:"Join the community"})} ↗</a></div></div>`;
 const poster=n=>`<div class="poster" aria-hidden="true"><div class="pc"><img src="${img(n.photo2)}" alt=""><div class="in"><div class="top"><img src="../assets/logo/logo-h-dark.png" alt="French AI Talents"><span>${L({fr:"Affiche provisoire",en:"Draft poster"})}</span></div><div><span class="kick">${FAT.type(n.type)} · Paris</span><h4>${L(n.title)}</h4><p class="meta">${FAT.evDate(n)}<br>${FAT.evPlace(n)} · ${t("free")}</p></div></div></div></div>`;
 const tilt=()=>document.querySelectorAll(".tile,.evc").forEach(el=>{el.onmousemove=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`};el.onmouseleave=()=>el.style.transform=""});
 
 const views={
 home(){const n=FAT.next();return `
-<section class="hero"><div class="w"><div class="chip glass"><b>${t("next_event").toUpperCase()}</b><span class="dot"></span><a href="${FAT.link("event",n.id)}">${L(n.title)} · ${FAT.evDate(n)} →</a></div>
+<section class="hero"><div class="w"><div class="chip glass"><b>${L({fr:"BIENTÔT",en:"COMING SOON"})}</b><span class="dot"></span><a href="${FAT.link("events")}">${FAT.upcoming().map(e=>L(e.title)).join(" · ")} →</a></div>
 <h1>${L({fr:"L'IA comme point commun.<br><span class='grad'>L'humain comme force.</span>",en:"AI as our common ground.<br><span class='grad'>People as our strength.</span>"})}</h1><p>${L(V.pitch)}</p><div class="hcta"><a class="btn" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} ↗</a><a class="btn g" href="${FAT.link("events")}">${t("see_events")}</a></div></div>
 <div class="w hcar"><div class="hch"><span class="lbl">${L({fr:"Nos prochains événements",en:"Our upcoming events"})}</span><a class="lbl" href="${FAT.link("events")}">${t("see_all")} →</a></div><div class="tl">${FAT.upcoming().map(hev).join("")}</div></div></section>
 ${ptop()}
 <section class="stack"><div class="w">
-<div class="sc"><div class="scard"><span class="lbl">01 · ${t("mission")}</span><h2>${L({fr:"Réunir les <b>curieux de l'IA</b> de toutes les disciplines, pour créer <b>du lien humain</b>, de l'entraide et <b class='grad'>un vrai réseau.</b>",en:"Bring together people <b>curious about AI</b> from every discipline, to build <b>human connection</b>, mutual help and <b class='grad'>a real network.</b>"})}</h2><div class="kw">${L({fr:["IA","Curiosité","Multidisciplinaire","Lien humain","Entraide","Réseau"],en:["AI","Curiosity","Multidisciplinary","Human connection","Mutual help","Network"]}).map(k=>`<span>${k}</span>`).join("")}</div></div></div>
+<div class="sc"><div class="scard"><span class="lbl">01 · ${t("mission")}</span><h2>${L({fr:"Réunir <b>experts et curieux de l'IA</b>, de toutes les disciplines, pour <b>croiser les regards</b>, s'entraider et bâtir <b class='grad'>un réseau qui compte.</b>",en:"Bring together <b>AI experts and the AI-curious</b>, from every discipline, to <b>share perspectives</b>, help each other and build <b class='grad'>a network that matters.</b>"})}</h2><div class="kw">${L({fr:["IA","Expertise","Curiosité","Multidisciplinaire","Lien humain","Entraide","Réseau"],en:["AI","Expertise","Curiosity","Multidisciplinary","Human connection","Mutual help","Network"]}).map(k=>`<span>${k}</span>`).join("")}</div></div></div>
 <div class="sc"><div class="scard"><span class="lbl">02 · ${L({fr:"Notre ambition",en:"Our ambition"})}</span><h2>${L({fr:"<b>Porter la voix</b> des jeunes talents français de l'IA, <b class='grad'>de Paris au monde.</b>",en:"<b>Carry the voice</b> of young French AI talent, <b class='grad'>from Paris to the world.</b>"})}</h2><div class="kw">${L({fr:["Porter la voix","Jeunes talents","IA française"],en:["Raising our voice","Young talent","French AI"]}).map(k=>`<span>${k}</span>`).join("")}</div></div></div>
-<div class="sc"><div class="scard"><span class="lbl">03 · ${L({fr:"Et toi ?",en:"And you?"})}</span><h2>${L({fr:"Ta place est <b>parmi nous.</b> <b class='grad'>Rejoins le mouvement.</b>",en:"Your place is <b>with us.</b> <b class='grad'>Join the movement.</b>"})}</h2><a class="btn" style="margin-top:34px" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} ↗</a></div></div>
+<div class="sc"><div class="scard"><span class="lbl">03 · ${L({fr:"Et toi ?",en:"And you?"})}</span><h2>${L({fr:"Expert ou curieux, ta place est <b>parmi nous.</b> <b class='grad'>Rejoins la communauté.</b>",en:"Expert or curious, your place is <b>with us.</b> <b class='grad'>Join the community.</b>"})}</h2><a class="btn" style="margin-top:34px" href="${FAT.whatsapp}" target="_blank">${t("cta_join")} ↗</a></div></div>
 <div class="dwell"></div>
 </div></section>
-<section class="sec"><div class="w"><div class="th"><h2>${t("next_event")}</h2><span class="lbl">${FAT.type(n.type)}</span></div>
-<div class="next glass glow" data-reveal><div class="ph"><img src="${img(n.photo,1000,800)}" alt=""><span class="hint">${L({fr:"Voir l'affiche",en:"See the poster"})} ↗</span>${poster(n)}</div><div class="c"><span class="lbl">${FAT.evDate(n)} · ${t("place_tbc")}</span><h3>${L(n.title)}</h3><p style="color:var(--soft)">${L(n.desc)}</p><div class="cd" id="cd"><div><b>--</b><span>${t("days")}</span></div><div><b>--</b><span>h</span></div><div><b>--</b><span>min</span></div><div><b>--</b><span>s</span></div></div><a class="btn" href="${FAT.link("event",n.id)}">${t("see_event")} →</a></div></div></div></section>
 <section class="sec"><div class="w"><div class="th"><h2>${L({fr:"Nos <span class='grad'>formats</span>",en:"Our <span class='grad'>formats</span>"})}</h2><a class="btn g" href="${FAT.link("events")}">${t("see_all")}</a></div>
-<div class="bento">${FAT.formats.map((f,i)=>`<div class="tile glass t${i+1}" data-reveal><div class="ph"><img src="${img(f.photo,900,700)}" alt=""></div><div class="c"><span class="lbl">${L(f.freq)}</span><h3>${FAT.type(f.type)}</h3><p>${L(f.text)}</p></div></div>`).join("")}</div></div></section>
-${partners()}
-<section style="padding-bottom:120px"><div class="w">${join()}</div></section>`;},
-events(){return `<div class="w"><div class="phead"><span class="lbl">${FAT.events.length} ${t("events")}</span><h1 style="margin-top:16px">${L({fr:"Agen<span class='grad'>da</span>",en:"Agen<span class='grad'>da</span>"})}</h1></div>
-<div class="cals">${FAT.calMonths.map(([y,m])=>{const c=FAT.calendar(y,m);return `<div class="cal glass" data-reveal><h3>${c.title}</h3><div class="g">${c.weekdays.map(d=>`<span class="wd">${d}</span>`).join("")}${c.weeks.flat().map(d=>{const e=d.inMonth&&d.events[0];return e?`<a href="${FAT.link("event",e.id)}" title="${L(e.title)}">${d.d}</a>`:`<span class="${d.inMonth?(d.tbc.length?"tb":""):"o"}">${d.d}</span>`}).join("")}</div><p style="font-size:13px;color:var(--mute);margin-top:14px">● ${L({fr:"Événement",en:"Event"})} &nbsp; ◌ ${L({fr:"Padel : date à confirmer",en:"Padel: date TBC"})}</p></div>`}).join("")}</div>
+<div class="bento n${FAT.formats.length}">${FAT.formats.map((f,i)=>`<div class="tile glass t${i+1}" data-reveal><div class="ph"><img src="${img(f.photo,900,700)}" alt=""></div><div class="c"><span class="lbl">${L(f.freq)}</span><h3>${FAT.type(f.type)}</h3><p>${L(f.text)}</p></div></div>`).join("")}</div></div></section>
+<section class="sec"><div class="w">${join()}</div></section>`;},
+events(){return `<div class="w"><div class="phead"><span class="lbl">${L({fr:"En vrai, à Paris",en:"In person, in Paris"})}</span><h1 style="margin-top:16px">${L({fr:"Événe<span class='grad'>ments</span>",en:"Ev<span class='grad'>ents</span>"})}</h1></div>
+<div class="note glass glow" data-reveal><div><span class="lbl">${closedLbl()}</span><p>${L({fr:"Padel, afterwork et Coworking IA Chill sont en préparation. Les inscriptions ouvriront dès que les dates seront validées : l'annonce se fait d'abord sur le groupe WhatsApp.",en:"Padel, afterwork and Chill AI Coworking are in the works. Sign-ups open as soon as dates are confirmed: it is announced first in the WhatsApp group."})}</p></div><a class="btn" href="${FAT.whatsapp}" target="_blank" rel="noopener">${t("cta_join")} ↗</a></div>
 <div data-filter-group="#ev"><div class="filters glass"><button data-filter="all" class="is-active">${t("all")}</button>${Object.keys(FAT.types).map(k=>`<button data-filter="${k}">${FAT.type(k)}</button>`).join("")}</div></div>
-<div id="ev"><p class="lbl" style="margin-bottom:16px">${t("upcoming")}</p><div class="evg">${FAT.upcoming().map(evc).join("")}</div><p class="lbl" style="margin:60px 0 16px">${t("past")}</p><div class="evg">${FAT.past().map(evc).join("")}</div></div></div><div style="height:80px"></div>`;},
+<div id="ev"><div class="evg">${FAT.upcoming().map(evc).join("")}</div><p class="lbl" style="margin:48px 0 16px">${t("past")}</p><div class="evg">${FAT.past().map(evc).join("")}</div></div></div><div class="gap"></div>`;},
 event(id){const e=FAT.event(id)||FAT.next(),up=FAT.upcoming().includes(e);return `<div class="w"><div class="dhero"><a class="lbl" href="${FAT.link("events")}">← ${t("back")}</a><div style="margin-top:30px"><span class="chip glass" style="margin:0"><b>${FAT.type(e.type).toUpperCase()}</b>${up?`<span class="dot"></span>${t("upcoming")}`:t("past")}</span></div><h1>${L(e.title)}</h1><p style="font-size:21px;color:var(--soft);max-width:720px">${L(e.short)}</p></div>
-<div class="glass" style="height:460px;overflow:hidden;margin-bottom:20px" data-reveal><img src="${img(e.photo,1600,920)}" alt=""></div>
-<div class="dbody"><div><div class="glass" style="padding:36px;margin-bottom:20px"><span class="lbl">${L({fr:"Le concept",en:"The idea"})}</span><p style="font-size:19px;margin-top:14px;color:var(--soft2)">${L(e.desc)}</p></div>
-${e.program?`<div class="glass" style="padding:36px;margin-bottom:20px"><span class="lbl">${t("program")}</span><div class="prog" style="margin-top:16px">${e.program.map(p=>`<div><b>${p.t}</b><span>${L(p)}</span></div>`).join("")}</div></div>`:""}
-${e.bring?`<div class="glass" style="padding:36px"><span class="lbl">${t("bring")}</span><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">${L(e.bring).map(b=>`<span class="glass" style="padding:8px 16px;border-radius:99px;font-size:15px">${b}</span>`).join("")}</div></div>`:""}</div>
-<aside class="facts glass glow">${[[t("when"),FAT.evDate(e)],[t("time"),e.time],[t("where"),FAT.evPlace(e)],[t("level"),L(e.level)],[t("price"),t("free")],[e.attendees?t("participants"):t("spots"),e.attendees||e.spots]].map(([k,v])=>`<div><span>${k}</span><b style="text-align:right">${v}</b></div>`).join("")}
-${up?`<a class="btn" style="width:100%;justify-content:center;margin-top:24px" href="${FAT.whatsapp}" target="_blank">${t("register")} ↗</a><p style="font-size:13px;color:var(--mute);margin-top:10px">${t("register_note")}</p>`:""}<div style="height:200px;border-radius:16px;overflow:hidden;margin-top:24px"><img src="${img(e.photo2,600,400)}" alt=""></div></aside></div>
-<div class="sec" style="padding-bottom:40px"><div class="th"><h2>${t("other_events")}</h2></div><div class="evg">${FAT.events.filter(x=>x.id!==e.id).slice(0,3).map(evc).join("")}</div></div></div>`;},
+<div class="glass dph" data-reveal><img src="${img(e.photo,1600,920)}" alt=""></div>
+<div class="dbody"><div><div class="glass dcard"><span class="lbl">${L({fr:"Le concept",en:"The idea"})}</span><p style="font-size:19px;margin-top:14px;color:var(--soft2)">${L(e.desc)}</p></div>
+${e.program?`<div class="glass dcard"><span class="lbl">${t("program")}</span><div class="prog" style="margin-top:16px">${e.program.map(p=>`<div><b>${p.t}</b><span>${L(p)}</span></div>`).join("")}</div></div>`:""}
+${e.bring?`<div class="glass dcard"><span class="lbl">${t("bring")}</span><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">${L(e.bring).map(b=>`<span class="glass" style="padding:8px 16px;border-radius:99px;font-size:15px">${b}</span>`).join("")}</div></div>`:""}<div class="glass dcard dph2"><img src="${img(e.photo2,900,500)}" alt="" loading="lazy"></div></div>
+<aside class="facts glass glow">${[[t("when"),FAT.evDate(e)],[t("time"),e.time],[t("where"),e.date?FAT.evPlace(e):L({fr:"Paris, lieu à confirmer",en:"Paris, venue TBC"})],[t("level"),L(e.level)],[t("price"),e.date?t("free"):""],[t("spots"),e.spots],[L({fr:"Inscription",en:"Sign-up"}),up&&!e.date?L({fr:"Pas encore ouverte",en:"Not open yet"}):""]].filter(x=>x[1]).map(([k,v])=>`<div><span>${k}</span><b style="text-align:right">${v}</b></div>`).join("")}
+${up?`<div class="regw">${regBlock(e)}${e.date?"":`<a class="btn g" href="${FAT.whatsapp}" target="_blank" rel="noopener">${L({fr:"Être averti sur WhatsApp",en:"Get notified on WhatsApp"})} ↗</a>`}</div><p class="regn">${e.date?t("register_note"):closedNote()}</p>`:""}</aside></div>
+<div class="sec"><div class="th"><h2>${t("other_events")}</h2></div><div class="evg">${FAT.events.filter(x=>x.id!==e.id).slice(0,3).map(evc).join("")}</div></div></div>`;},
 podcast(){return `<div class="w"><div class="phead"><span class="lbl">YouTube · Spotify</span><h1 style="margin-top:16px">Pod<span class="grad">cast</span></h1><p style="font-size:20px;color:var(--soft);max-width:680px;margin-top:20px">${L({fr:"Chaque mois, on donne la parole à celles et ceux qui construisent l'IA française. Une question de la communauté par épisode. Des Golden Tickets pour visiter leurs bureaux.",en:"Every month, we hand the mic to the people building French AI. One community question per episode. Golden Tickets to visit their offices."})}</p></div>
 <div class="ep glass" data-reveal><div class="ph epv"><span>▶</span></div><div><span class="lbl">EP 01 · YouTube &amp; Spotify</span><h3>${L({fr:"L'IA selon les CEO",en:"AI according to CEOs"})}</h3><p><b>${L({fr:"Premier épisode avec Alan",en:"First episode with Alan"})}</b></p><p style="color:var(--soft);margin-top:8px">${L({fr:"Chaque mois, on reçoit un fondateur ou une dirigeante qui a fait de l'IA un vrai levier dans son entreprise. Expérience, réussites, impasses : des conseils concrets pour la communauté.",en:"Every month, we host a founder or executive who has made AI a real driver in their company. Experience, wins, dead ends: concrete advice for the community."})}</p><div class="wave">${Array(48).fill(0).map((_,i)=>`<i style="animation-delay:${(i*.07)%1.2}s"></i>`).join("")}</div></div></div>
-<div class="stats" style="grid-template-columns:repeat(3,1fr);margin:16px 0 60px">${[["1",{fr:"épisode par mois",en:"episode a month"},{fr:"Disponible sur YouTube et Spotify.",en:"Available on YouTube and Spotify."}],["45–60",{fr:"minutes",en:"minutes"},{fr:"Un format long, pour aller au fond des sujets.",en:"A long format, to really dig into topics."}],["1",{fr:"question de la communauté",en:"community question"},{fr:"Sélectionnée à chaque épisode.",en:"Selected for every episode."}]].map(([n,l,d])=>`<div class="glass" data-reveal><b class="grad">${n}</b><h3 class="un" style="font-size:18px;font-weight:500;margin-bottom:6px">${L(l)}</h3><p style="color:var(--mute);font-size:15px">${L(d)}</p></div>`).join("")}</div>
+<div class="stats" style="grid-template-columns:repeat(3,1fr);margin:16px 0">${[["1",{fr:"épisode par mois",en:"episode a month"},{fr:"Disponible sur YouTube et Spotify.",en:"Available on YouTube and Spotify."}],["45–60",{fr:"minutes",en:"minutes"},{fr:"Un format long, pour aller au fond des sujets.",en:"A long format, to really dig into topics."}],["1",{fr:"question de la communauté",en:"community question"},{fr:"Sélectionnée à chaque épisode.",en:"Selected for every episode."}]].map(([n,l,d])=>`<div class="glass" data-reveal><b class="grad">${n}</b><h3 class="un" style="font-size:18px;font-weight:500;margin-bottom:6px">${L(l)}</h3><p style="color:var(--mute);font-size:15px">${L(d)}</p></div>`).join("")}</div>
 <div class="next gt glass glow" data-reveal><div class="ph"><img src="../assets/podcast/golden-breakfast.jpeg" alt="" loading="lazy" style="object-position:50% 80%"></div><div class="c"><span class="lbl">Golden Tickets</span><h3>${L({fr:"Rencontre l'invité <span class='grad'>dans ses locaux</span>",en:"Meet the guest <span class='grad'>at their office</span>"})}</h3><p style="color:var(--soft)">${L({fr:"À chaque épisode, des places sont à gagner : visite de l'entreprise de l'invité, échanges autour d'un petit-déjeuner et vraies rencontres. Ouvert à tous les étudiants, toutes filières confondues.",en:"Each episode, spots are up for grabs: a visit to the guest's company, a chat over breakfast and real connections. Open to all students, whatever their field."})}</p><p style="color:var(--soft);margin:14px 0 26px">${L({fr:"Pas besoin de CV ni de lettre de motivation : envoie-nous un contenu qui montre qui tu es et pourquoi tu veux participer. Message vocal, courte vidéo, note, post LinkedIn, dessin… le format est libre.",en:"No CV or cover letter needed: send us something that shows who you are and why you want to take part. Voice message, short video, note, LinkedIn post, drawing… any format works."})}</p><a class="btn" href="mailto:${FAT.email}?subject=Candidature%20Golden%20Ticket">${L({fr:"Candidater par e-mail",en:"Apply by email"})} →</a></div></div>
-<div style="height:80px"></div>${join()}</div><div style="height:80px"></div>`;},
+<div class="gap"></div>${join()}</div><div class="gap"></div>`;},
 about(){return `<div class="w"><div class="phead"><span class="lbl">${L({fr:"Depuis 2026",en:"Since 2026"})}</span><h1 style="margin-top:16px">${L({fr:"Qui <span class='grad'>sommes-nous ?</span>",en:"About <span class='grad'>us</span>"})}</h1></div>
-<div class="glass glow" style="padding:50px;font-size:clamp(19px,1.8vw,24px);color:var(--soft2)" data-reveal>${L(V.story)}</div>
+<div class="glass glow story" data-reveal>${L(V.story)}</div>
 <section class="sec"><div class="th"><h2>${t("team")}</h2></div><div class="team">${FAT.team.map(m=>`<${m.linkedin!=="#"?`a href="${m.linkedin}" target="_blank" rel="noopener"`:"div"} class="mem glass" data-reveal><div class="ph">${memPh(m)?`<img src="${memPh(m)}" alt="${m.name}" style="object-position:50% 20%">`:`<span class="mono grad">${m.name.split(" ").map(x=>x[0]).join("")}</span>`}</div><div class="c"><h3>${m.name}</h3><p class="grad" style="font-weight:600;font-size:14px">${L(m.role)}</p><p style="color:var(--mute);font-size:14px;margin-top:6px">${L(m.bio)}</p></div></${m.linkedin!=="#"?"a":"div"}>`).join("")}<a class="mem glass" href="${FAT.link("contact")}" data-reveal><div class="ph" style="display:grid;place-items:center;font:900 90px Poppins" ><span class="grad">?</span></div><div class="c"><h3>${t("you")}</h3><p style="color:var(--mute);font-size:14px;margin-top:6px">${t("you_role")}</p></div></a></div></section>
-<section class="sec" style="padding-top:0"><div class="th"><h2>${L({fr:"Notre <span class='grad'>force</span>",en:"Our <span class='grad'>strength</span>"})}</h2></div><div class="stats vals">${V.values.map(v=>`<div class="glass" data-reveal><b class="grad" style="font-size:44px">${v.icon}</b><h3 class="un" style="font-size:18px;font-weight:500;margin-bottom:6px">${L(v.title)}</h3><p style="color:var(--mute);font-size:15px">${L(v.text)}</p></div>`).join("")}</div></section>
-<section style="padding-bottom:80px"><div class="th"><h2>${t("history")}</h2></div><div class="tl">${TIMELINE.map(x=>`<div class="evc glass" style="padding:28px;flex-basis:280px"><span class="lbl">${L(x.date)}</span><p style="margin-top:14px;font-size:18px">${L(x.text)}</p></div>`).join("")}</div></section></div>`;},
+<section class="sec"><div class="th"><h2>${L({fr:"Notre <span class='grad'>force</span>",en:"Our <span class='grad'>strength</span>"})}</h2></div><div class="stats vals">${V.values.map(v=>`<div class="glass" data-reveal><b class="grad" style="font-size:44px">${v.icon}</b><h3 class="un" style="font-size:18px;font-weight:500;margin-bottom:6px">${L(v.title)}</h3><p style="color:var(--mute);font-size:15px">${L(v.text)}</p></div>`).join("")}</div></section>
+<section class="sec"><div class="th"><h2>${t("history")}</h2></div><div class="tl">${TIMELINE.map(x=>`<div class="evc glass" style="padding:28px;flex-basis:280px"><span class="lbl">${L(x.date)}</span><p style="margin-top:14px;font-size:18px">${L(x.text)}</p></div>`).join("")}</div></section></div>`;},
 join(){return `<div class="w"><div class="phead"><span class="lbl">${t("cta_free")}</span><h1 style="margin-top:16px">${L({fr:"Rejoin<span class='grad'>dre</span>",en:"<span class='grad'>Join</span>"})}</h1></div>
-<div class="stats" style="grid-template-columns:repeat(3,1fr);margin-bottom:60px">${V.steps.map((s,i)=>`<div class="glass" data-reveal><b class="grad">0${i+1}</b><h3 class="un" style="font-size:20px;font-weight:500;margin-bottom:6px">${L(s.title)}</h3><p style="color:var(--mute)">${L(s.text)}</p></div>`).join("")}</div>${join()}
+<div class="stats" style="grid-template-columns:repeat(3,1fr);margin-bottom:var(--sy)">${V.steps.map((s,i)=>`<div class="glass" data-reveal><b class="grad">0${i+1}</b><h3 class="un" style="font-size:20px;font-weight:500;margin-bottom:6px">${L(s.title)}</h3><p style="color:var(--mute)">${L(s.text)}</p></div>`).join("")}</div>${join()}
 <section class="sec"><div class="th"><h2>${t("faq")}</h2></div>${V.faq.map(f=>`<details class="glass"><summary>${L(f.q)}</summary><p>${L(f.a)}</p></details>`).join("")}</section></div>`;},
 contact(){return `<div class="w"><div class="phead"><span class="lbl">Contact</span><h1 style="margin-top:16px">${L({fr:"Écris-<span class='grad'>nous</span>",en:"Say <span class='grad'>hi</span>"})}</h1></div>
 <div class="dbody"><form class="form glass glow"><label>${t("form_name")}<input required></label><label>${t("form_email")}<input type="email" required></label><label>${t("form_subject")}<select>${t("subjects").map(s=>`<option>${s}</option>`).join("")}</select></label><label>${t("form_msg")}<textarea rows="5"></textarea></label><div><button class="btn" style="border:0;cursor:pointer">${t("form_send")} →</button></div><p data-thanks hidden class="grad" style="font-weight:600">${t("form_thanks")}</p></form>
-<aside class="facts glass"><div><span>E-mail</span><a href="mailto:${FAT.email}"><b>${FAT.email}</b></a></div><div><span>${t("where")}</span><b>Paris, France</b></div><div><span>WhatsApp</span><a href="${FAT.whatsapp}" class="grad" style="font-weight:700">${t("cta_join_short")} ↗</a></div></aside></div></div><div style="height:80px"></div>`;}
+<aside class="facts glass"><div><span>E-mail</span><a href="mailto:${FAT.email}"><b>${FAT.email}</b></a></div><div><span>${t("where")}</span><b>Paris, France</b></div><div><span>WhatsApp</span><a href="${FAT.whatsapp}" class="grad" style="font-weight:700">${t("cta_join_short")} ↗</a></div></aside></div></div><div class="gap"></div>`;}
 };
 
 /* ---------- Particle bridge (the logo) morphing into an Eiffel tower ---------- */
@@ -546,6 +592,7 @@ const TR=[];let trDirty=true,trAge=0;const dirty=()=>{trDirty=true};
 addEventListener("scroll",dirty,{passive:true,capture:true});addEventListener("resize",dirty);addEventListener("hashchange",dirty);addEventListener("load",dirty);document.addEventListener("click",dirty);
 function frame(){
   const home=FAT.route().name==="home";
+  if(!home){ctx.clearRect(0,0,W,H);scrollP=0;requestAnimationFrame(frame);return;}
   let target=0;
   if(home)target=Math.min(1,Math.max(0,(scrollY-innerHeight*.08)/(innerHeight*.8)));
   scrollP+=(target-scrollP)*.06;const p=scrollP<.5?2*scrollP*scrollP:1-Math.pow(-2*scrollP+2,2)/2;
@@ -558,7 +605,7 @@ function frame(){
   if(trDirty||++trAge>40){trDirty=false;trAge=0;TR.length=0;
     if(home){const push=(r,fl)=>{if(r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth)TR.push([r.left*DPR,r.top*DPR,r.right*DPR,r.bottom*DPR,fl]);};
       const lines=(sel,fl)=>document.querySelectorAll(sel).forEach(el=>{const rg=document.createRange();rg.selectNodeContents(el);for(const r of rg.getClientRects())push(r,fl);});
-      lines(".hero>.w>p",.08);lines(".hero h1",.3);
+      lines(".hero>.w>p",.08);lines(".ptop .plbl",.08);lines(".hch .lbl",.08);lines(".hero h1",.3);
       document.querySelectorAll(".hcar .evc").forEach(el=>push(el.getBoundingClientRect(),.08));
       document.querySelectorAll(".hero .chip,.hcta a").forEach(el=>push(el.getBoundingClientRect(),.3));}}
   const FM=28*DPR,fade=(x,y)=>{let m=1;for(const r of TR){const dx=Math.max(r[0]-x,0,x-r[2]),dy=Math.max(r[1]-y,0,y-r[3]);if(dx>=FM||dy>=FM)continue;const d=Math.hypot(dx,dy);if(d<FM){const v=r[4]+(1-r[4])*(d/FM)**2;if(v<m)m=v;}}return m;};
@@ -577,12 +624,11 @@ function frame(){
 }
 frame();
 
-let cdT;
 /* stacked cards: a card recedes while the next one covers it */
 const stackFx=()=>{const sc=document.querySelectorAll(".stack .sc");sc.forEach((el,i)=>{const nx=sc[i+1];if(!nx)return;const p=Math.min(1,Math.max(0,1-nx.getBoundingClientRect().top/innerHeight));el.firstElementChild.style.setProperty("--p",p.toFixed(3));});};
 addEventListener("scroll",stackFx,{passive:true});addEventListener("resize",stackFx);
 /* hover card with event details and direct sign-up link */
-const popHTML=e=>`<div class="pp-art"><img src="${img(e.photo2||e.photo,760,400)}" alt=""><div class="in"><img class="lg" src="../assets/logo/logo-h-dark.png" alt="French AI Talents"><div><span class="kick">${FAT.type(e.type)} · ${FAT.evDate(e)}</span><h4>${L(e.title)}</h4></div></div></div><div class="pp-b"><p class="pp-s">${L(e.short)}</p><div class="pp-f">${[[t("time"),e.time],[t("where"),FAT.evPlace(e)],[t("level"),L(e.level)],[t("price"),t("free")],[t("spots"),e.spots]].map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>${e.program?`<ul class="pp-p">${e.program.slice(0,3).map(x=>`<li><b>${x.t}</b><span>${L(x)}</span></li>`).join("")}</ul>`:""}<div class="pp-a"><a class="btn sm" href="${FAT.whatsapp}" target="_blank">${L({fr:"S'inscrire",en:"Sign up"})} ↗</a><a class="btn g sm" href="${FAT.link("event",e.id)}">${t("see_event")} →</a></div><p class="pp-n">${t("register_note")}</p></div>`;
+const popHTML=e=>`<div class="pp-art"><img src="${img(e.photo2||e.photo,760,400)}" alt=""><div class="in"><img class="lg" src="../assets/logo/logo-h-dark.png" alt="French AI Talents"><div><span class="kick">${FAT.type(e.type)}</span><h4>${L(e.title)}</h4></div></div></div><div class="pp-b"><p class="pp-s">${L(e.short)}</p><div class="pp-f">${[[t("when"),FAT.evDate(e)],[t("where"),e.date?FAT.evPlace(e):"Paris"],[L({fr:"Inscription",en:"Sign-up"}),e.date?"":L({fr:"Pas encore ouverte",en:"Not open yet"})],[t("time"),e.time],[t("level"),L(e.level)],[t("spots"),e.spots]].filter(x=>x[1]).map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>${e.program?`<ul class="pp-p">${e.program.slice(0,3).map(x=>`<li><b>${x.t}</b><span>${L(x)}</span></li>`).join("")}</ul>`:""}<div class="pp-a">${regBlock(e,1)}<a class="btn g sm" href="${FAT.link("event",e.id)}">${t("see_event")} →</a></div><p class="pp-n">${e.date?t("register_note"):closedNote()}</p></div>`;
 const pop=document.createElement("div");pop.id="pop";document.body.appendChild(pop);
 const canHover=matchMedia("(hover:hover) and (pointer:fine)");
 let popT,popA=null;
@@ -596,7 +642,6 @@ document.addEventListener("mouseover",ev=>{if(!canHover.matches)return;const a=e
 document.addEventListener("mouseout",ev=>{if(!canHover.matches)return;const from=ev.target.closest("[data-pop],#pop"),to=ev.relatedTarget&&ev.relatedTarget.closest?ev.relatedTarget.closest("[data-pop],#pop"):null;if(from&&from!==to){clearTimeout(popT);popT=setTimeout(hidePop,220);}});
 addEventListener("scroll",ev=>{if(popA&&ev.target!==pop){clearTimeout(popT);hidePop();}},true);
 addEventListener("hashchange",()=>{clearTimeout(popT);hidePop();});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-ptab]");if(!b)return;const sec=b.closest(".psec");sec.querySelector(".pwrap").dataset.show=b.dataset.ptab;sec.querySelectorAll("[data-ptab]").forEach(x=>{const on=x===b;x.classList.toggle("is-active",on);x.setAttribute("aria-selected",on)});});
 document.addEventListener("click",e=>{const ph=e.target.closest(".next .ph");if(ph)ph.classList.toggle("on")});
 /* On touch screens there is no hover: the card snapped at the start of the carousel shows its photo */
 const heroCar=()=>{const tl=document.querySelector(".hcar .tl");if(!tl)return;const cards=[...tl.querySelectorAll(".hev")];
@@ -604,9 +649,8 @@ const heroCar=()=>{const tl=document.querySelector(".hcar .tl");if(!tl)return;co
   tl.addEventListener("scroll",pick,{passive:true});pick();};
 /* French typography: straight apostrophes become curly ones in rendered text (never in code or attributes) */
 const typo=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.nodeValue.includes("'"))n.nodeValue=n.nodeValue.replace(/'/g,"\u2019");}};
-FAT.start(r=>{document.getElementById("root").innerHTML=header()+`<main>${(views[r.name]||views.home)(r.id)}</main>`+footer()+tabbar();},{after(){
-  tilt();stackFx();heroCar();clearInterval(cdT);const el=document.getElementById("cd");
-  if(el){const target=evStart(FAT.next());const tick=()=>{const s=(target-Date.now())/1000;if(s<=0){el.hidden=true;clearInterval(cdT);return;}const v=[s/86400,s%86400/3600,s%3600/60,s%60].map(x=>String(Math.floor(x)).padStart(2,"0"));el.querySelectorAll("b").forEach((b,i)=>b.textContent=v[i]);};tick();if(!el.hidden)cdT=setInterval(tick,1000);}
+FAT.start(r=>{document.getElementById("root").innerHTML=header()+`<main>${(r.name==="podcast"&&!PODCAST?views.home:views[r.name]||views.home)(r.id)}</main>`+footer()+tabbar();},{after(){
+  tilt();stackFx();heroCar();
   typo(document.getElementById("root"));
 }});
 </script>
