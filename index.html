@@ -390,6 +390,7 @@ footer{margin-top:0;padding:clamp(48px,6vw,80px) 0 40px}
   .mm nav a.active{color:var(--fg);background:linear-gradient(90deg,rgba(var(--c1r),.4),rgba(var(--c3r),.2))}
   .mmf{display:flex;align-items:center;gap:8px;padding:12px 6px 6px 0;border-top:1px solid var(--edge)}
   .mmf .sep{flex:1}
+  @media(min-width:360px){.mmf{position:relative}.mmf>a.tg{position:absolute;top:14px;left:calc(50% - 43px)}.mmf>a.tg:last-child{left:calc(50% + 1px)}}
   body.menu-open .hd{background:rgba(var(--bgr),.96);box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
   body.menu-open .mm{grid-template-rows:1fr;visibility:visible}
   body.menu-open .mmi{overflow-y:auto}
