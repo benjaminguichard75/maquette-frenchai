@@ -228,18 +228,16 @@ footer a:hover{color:var(--fg)}
 .hev:hover .ph,.hev.on .ph,.hev:focus-visible .ph{opacity:1;filter:none}
 .hev:hover .ph img,.hev.on .ph img{transform:none}
 /* Boutons : reflet qui traverse, remplissage du bouton secondaire, enfoncement au clic */
-.btn{border:0;cursor:pointer;font-weight:600;transition:background-size .28s cubic-bezier(.1,.9,.2,1),color .15s}
-/* hover: an explosion that stays inside the button, from the centre to both sides.
-   Layers: shockwave ring, colour opening, resting background */
-.btn:not(.off){--wave:radial-gradient(closest-side,transparent 40%,rgba(170,242,255,.95) 70%,transparent);--open:linear-gradient(90deg,transparent,#2E8BFF 14%,#12B5EC 50%,#2E8BFF 86%,transparent);background-image:var(--wave),var(--open),linear-gradient(90deg,var(--c1),var(--c2));background-repeat:no-repeat;background-position:50% 50%,50% 0,0 0;background-size:0 0,0 100%,100% 100%}
-.btn:not(.off):hover{background-size:300% 800%,180% 100%,100% 100%;animation:burst .5s cubic-bezier(.15,.75,.25,1)}
-.btn.g:not(.off){background-image:var(--wave),var(--open);background-position:50% 50%,50% 0;background-size:0 0,0 100%}
-.btn.g:not(.off):hover{background-size:300% 800%,180% 100%;color:#fff;animation-name:burst-g}
-@keyframes burst{from{background-size:0 0,0 100%,100% 100%}}
-@keyframes burst-g{from{background-size:0 0,0 100%}}
-@media(prefers-reduced-motion:reduce){.btn:not(.off):hover{animation:none}}
-.btn .arr{font-style:normal;display:inline-block;margin-left:-2px;transition:transform .2s ease-out}
-.btn:hover .arr{transform:translateX(4px)}
+.btn{border:0;cursor:pointer;font-weight:600;transition:filter .25s,background-color .25s}
+.btn:hover{filter:brightness(.86)}
+.btn.g:hover{filter:none;background-color:rgba(var(--fgr),.12)}
+/* hover: the label rolls up and a copy follows from below */
+.roll{display:grid;overflow:hidden;line-height:1.6}
+.roll>span{grid-area:1/1;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+.roll>span+span{transform:translateY(100%)}
+.btn:hover .roll>span{transform:translateY(-100%)}
+.btn:hover .roll>span+span{transform:none}
+@media(prefers-reduced-motion:reduce){.roll>span{transition:none}}
 .btn:focus-visible,nav.n a:focus-visible,.hev:focus-visible{outline:2px solid var(--c3);outline-offset:3px}
 /* Navigation : pastille qui se déploie et point lumineux */
 nav.n a{position:relative;isolation:isolate}
@@ -640,9 +638,9 @@ const closeMenu=()=>document.body.classList.remove("menu-open");
 document.addEventListener("click",e=>{if(!document.body.classList.contains("menu-open"))return;if(!e.target.closest("header .hd")){e.preventDefault();e.stopPropagation();closeMenu();}else if(e.target.closest(".mm a"))closeMenu();},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 new MutationObserver(()=>document.querySelector("[data-menu]")?.setAttribute("aria-expanded",document.body.classList.contains("menu-open"))).observe(document.body,{attributes:true,attributeFilter:["class"]});
-/* Only the trailing arrow of a button moves on hover */
-const wrapArrows=()=>document.querySelectorAll(".btn").forEach(b=>{const n=b.lastChild;if(!n||n.nodeType!==3)return;const m=n.textContent.match(/^([\s\S]*?)\s*([↗→])\s*$/);if(!m)return;const i=document.createElement("i");i.className="arr";i.textContent=m[2];n.textContent=m[1];b.appendChild(i)});
-FAT.start(r=>{document.getElementById("root").innerHTML=header()+`<main>${(r.name==="podcast"&&!PODCAST?views.home:views[r.name]||views.home)(r.id)}</main>`+footer();},{after(){wrapArrows();
+/* Duplicate each text-only button label so it can roll on hover */
+const rollLabels=()=>document.querySelectorAll(".btn:not(.off)").forEach(b=>{if(b.children.length||!b.textContent.trim())return;const r=document.createElement("span");r.className="roll";for(let i=0;i<2;i++){const c=document.createElement("span");c.textContent=b.textContent.trim();if(i)c.setAttribute("aria-hidden","true");r.appendChild(c)}b.textContent="";b.appendChild(r)});
+FAT.start(r=>{document.getElementById("root").innerHTML=header()+`<main>${(r.name==="podcast"&&!PODCAST?views.home:views[r.name]||views.home)(r.id)}</main>`+footer();},{after(){rollLabels();
   tilt();stackFx();heroCar();
   typo(document.getElementById("root"));
 }});
