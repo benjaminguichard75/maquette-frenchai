@@ -182,7 +182,6 @@ footer a:hover{color:var(--fg)}
   nav.n,.hr .btn{display:none}
   .pc .top span{display:none}
   .logo img{height:26px}.hd{padding:8px 8px 8px 14px;gap:8px}.hr{gap:6px}.tg,.burger{width:36px;height:36px}.lang button{padding:6px 7px}
-  body.menu-open nav.n{display:flex;flex-direction:column;position:fixed;top:76px;left:14px;right:14px;background:rgba(var(--bgr),.96);border:1px solid var(--edge);border-radius:20px;padding:14px}
   .next,.dbody,.join,.cals{grid-template-columns:1fr}.next .ph{min-height:420px}.next .c{padding:28px}.join{padding:36px}.join .qr{width:200px}
   .stats{grid-template-columns:1fr 1fr}.quotes,.evg{grid-template-columns:1fr}
   .bento{grid-template-columns:1fr;grid-auto-rows:220px}.bento .tile{grid-column:auto!important;grid-row:auto!important}
@@ -238,7 +237,7 @@ footer a:hover{color:var(--fg)}
 .btn.g:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(90deg,var(--c1),var(--c2));transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .btn.g:hover:before{transform:scaleX(1)}
 .btn.g:hover{color:#fff;box-shadow:0 10px 40px -10px rgba(var(--c1r),.7)}
-.btn:focus-visible,nav.n a:focus-visible,.tabbar a:focus-visible,.hev:focus-visible{outline:2px solid var(--c3);outline-offset:3px}
+.btn:focus-visible,nav.n a:focus-visible,.hev:focus-visible{outline:2px solid var(--c3);outline-offset:3px}
 /* Navigation : pastille qui se déploie et point lumineux */
 nav.n a{position:relative;isolation:isolate}
 nav.n a:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:99px;background:linear-gradient(90deg,rgba(var(--c1r),.38),rgba(var(--c3r),.24));opacity:0;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
@@ -247,15 +246,7 @@ nav.n a:after{content:"";position:absolute;left:50%;bottom:2px;width:4px;height:
 nav.n a:hover:after,nav.n a.active:after{transform:scale(1)}
 nav.n a:hover{transform:translateY(-1px)}
 /* Barre d'onglets fixe en bas, sur mobile */
-.tabbar{display:none}
 @media(max-width:960px){
-  .tabbar{display:grid;grid-template-columns:repeat(var(--n,5),1fr);position:fixed;z-index:45;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border-radius:26px;background:rgba(var(--bgr),.82);box-shadow:0 20px 50px -18px rgba(0,0,0,.6)}
-  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;border-radius:20px;color:var(--mute);font:500 10px/1.1 "Poppins";min-width:0;transition:color .25s,background .25s,transform .2s}
-  .tabbar a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .tabbar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-  .tabbar a.active{color:var(--fg);background:linear-gradient(90deg,rgba(var(--c1r),.4),rgba(var(--c3r),.26))}
-  .tabbar a:active{transform:scale(.92)}
-  body{padding-bottom:calc(86px + env(safe-area-inset-bottom,0px))}
   .hr .btn{display:inline-flex;padding:9px 14px}
   .hero{padding:92px 0 22px}
   .hero p{font-size:15px;margin:12px auto 0}
@@ -305,7 +296,6 @@ a.pt:hover{transform:translateY(-6px) scale(1.06) rotate(-1.5deg);box-shadow:0 2
   .nl{padding:8px;border-radius:26px}.nl svg{margin-left:10px}.nl .btn{flex:1 0 100%;justify-content:center}.nl input{padding:8px 0}}
 @media(max-width:960px){
   .hch{padding-right:32px}
-  .tabbar{background:rgba(var(--bgr),.95);backdrop-filter:none;-webkit-backdrop-filter:none}
   .aurora{animation:none}
   .phead{padding:116px 0 40px}
   .sc{height:100svh;padding:76px 0 96px}.sc:nth-child(2) .scard{margin-top:16px}.sc:nth-child(3) .scard{margin-top:32px}
@@ -375,7 +365,7 @@ footer{margin-top:0;padding:clamp(48px,6vw,80px) 0 40px}
 .facts .regw{display:grid;border:0;padding:0}
 .dcard.dph2{padding:0;overflow:hidden;height:clamp(180px,24vw,300px)}
 @media(max-width:960px){.filters{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.filters button{flex:none}
-  .note .btn{width:100%;justify-content:center}.tabbar a{font-size:9.5px}}
+  .note .btn{width:100%;justify-content:center}}
 .note .lbl{display:block;line-height:1.7}
 @media(max-width:520px){.ptop .plbl{letter-spacing:.14em;font-size:10px;white-space:nowrap}}
 /* titres de page : la ligne laisse la place aux accents des capitales (É) sous le libellé */
@@ -385,6 +375,27 @@ footer{margin-top:0;padding:clamp(48px,6vw,80px) 0 40px}
 @media(max-width:520px){.phead h1{font-size:10vw}}
 .vals>:last-child{grid-column:auto}
 .bento.n5 .t4,.bento.n5 .t5{grid-column:span 3}
+.wv,.mm{display:none}
+@media(max-width:960px){
+  .hr>.lang,.hr>[data-theme-toggle]{display:none}
+  .hd{flex-wrap:wrap;row-gap:0;border-radius:28px;transition:background .3s,box-shadow .3s}
+  .tg.wv{display:inline-flex}
+  .wv g{transform-origin:12px 12px;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
+  .wv .wvx,body.menu-open .wv .wvw{opacity:0;transform:scaleY(.2)}
+  body.menu-open .wv .wvx{opacity:1;transform:none}
+  .mm{display:grid;flex-basis:100%;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
+  .mmi{overflow:hidden;min-height:0;max-height:calc(100svh - 110px)}
+  .mm nav{display:flex;flex-direction:column;padding:14px 6px 6px 0}
+  .mm nav a{padding:13px 14px;border-radius:16px;font:500 18px "Poppins";color:var(--soft);opacity:0;transform:translateY(-10px);transition:opacity .25s,transform .3s}
+  .mm nav a.active{color:var(--fg);background:linear-gradient(90deg,rgba(var(--c1r),.4),rgba(var(--c3r),.2))}
+  .mmf{display:flex;align-items:center;gap:8px;padding:12px 6px 6px 0;border-top:1px solid var(--edge)}
+  .mmf .sep{flex:1}
+  body.menu-open .hd{background:rgba(var(--bgr),.96);box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
+  body.menu-open .mm{grid-template-rows:1fr;visibility:visible}
+  body.menu-open .mmi{overflow-y:auto}
+  body.menu-open .mm nav a{opacity:1;transform:none;transition-delay:calc(.08s + var(--i)*.05s)}
+}
+@media(prefers-reduced-motion:reduce){.mm,.mm nav a,.wv g{transition:none!important}}
 </style>
 </head>
 <body>
@@ -459,12 +470,10 @@ faq:[...FAT.faq.slice(0,2),{q:{fr:"Je ne suis pas dans la tech, c'est pour moi ?
 steps:FAT.steps.map((s,i)=>i===1?{title:s.title,text:{fr:"Ton prénom, ton parcours, ce qui te rend curieux dans l'IA.",en:"Your name, your background, what makes you curious about AI."}}:s)};
 V.faq[1]={q:V.faq[1].q,a:{fr:"Non. La communauté réunit des experts qui pratiquent l'IA au quotidien et des personnes qui la découvrent : c'est ce mélange qui rend les échanges utiles.",en:"No. The community brings together experts who work with AI every day and people who are just discovering it: that mix is what makes the conversations useful."}};
 const logo=k=>`<img class="lgd" src="assets/logo/${k}-dark.png" alt="French AI Talents"><img class="lgl" src="assets/logo/${k}-light.png" alt="French AI Talents">`;
-const header=()=>`<header><div class="hd glass"><a class="logo" href="#home"><span class="lfull">${logo("logo-h")}</span><span class="lmark">${logo("mark")}</span></a><nav class="n">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}">${n.label}</a>`).join("")}</nav><div class="hr"><span class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></span><button class="tg" data-theme-toggle aria-label="${L({fr:"Changer de thème",en:"Toggle theme"})}"></button><a class="tg soc-h" href="${FAT.socials.instagram}" ${FAT.socials.instagram==="#"?"":'target="_blank" rel="noopener"'} aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a class="tg soc-h" href="${FAT.socials.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a class="btn sm" href="${FAT.whatsapp}" target="_blank">${t("cta_join_short")}</a></div></div></header>`;
+const header=()=>`<header><div class="hd glass"><a class="logo" href="#home"><span class="lfull">${logo("logo-h")}</span><span class="lmark">${logo("mark")}</span></a><nav class="n">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}">${n.label}</a>`).join("")}</nav><div class="hr"><span class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></span><button class="tg" data-theme-toggle aria-label="${L({fr:"Changer de thème",en:"Toggle theme"})}"></button><a class="tg soc-h" href="${FAT.socials.instagram}" ${FAT.socials.instagram==="#"?"":'target="_blank" rel="noopener"'} aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a class="tg soc-h" href="${FAT.socials.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a class="btn sm" href="${FAT.whatsapp}" target="_blank">${t("cta_join_short")}</a><button class="tg wv" data-menu aria-controls="mmenu" aria-expanded="false" aria-label="${L({fr:"Menu",en:"Menu"})}"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="wvw"><path d="M3 7q2.25-2.6 4.500 0t4.500 0 4.500 0 4.500 0"/><path d="M3 12q2.25-2.6 4.500 0t4.500 0 4.500 0 4.500 0"/><path d="M3 17q2.25-2.6 4.500 0t4.500 0 4.500 0 4.500 0"/></g><g class="wvx"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></g></svg></button></div><div class="mm" id="mmenu"><div class="mmi"><nav aria-label="${L({fr:"Navigation principale",en:"Main navigation"})}">${FAT.nav().map((n,i)=>`<a href="${n.href}" style="--i:${i}" class="${n.active?"active":""}"${n.active?` aria-current="page"`:""}>${n.label}</a>`).join("")}</nav><div class="mmf"><span class="lang"><button data-lang="fr">FR</button><button data-lang="en">EN</button></span><button class="tg" data-theme-toggle aria-label="${L({fr:"Changer de thème",en:"Toggle theme"})}"></button><span class="sep"></span><a class="tg" href="${FAT.socials.instagram}" ${FAT.socials.instagram==="#"?"":'target="_blank" rel="noopener"'} aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a class="tg" href="${FAT.socials.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a></div></div></div></div></header>`;
 const footer=()=>`<footer><div class="w g"><div><div class="flogo">${logo("logo")}</div><p style="color:var(--mute);margin-top:10px;max-width:380px">${L(V.mission)}</p></div><div><p class="lbl" style="margin-bottom:12px">Navigation</p>${FAT.nav().map(n=>`<a href="${n.href}">${n.label}</a>`).join("")}</div><div><p class="lbl" style="margin-bottom:12px">${t("follow")}</p><a href="${FAT.socials.linkedin}" target="_blank" rel="noopener">LinkedIn</a><a href="${FAT.socials.discord}" target="_blank" rel="noopener">Discord</a><a href="${FAT.whatsapp}" target="_blank" rel="noopener">WhatsApp</a></div><div><p class="lbl" style="margin-bottom:12px">Contact</p><a href="mailto:${FAT.email}">${FAT.email}</a><a href="https://frenchaitalents.org/mentions-legales" target="_blank" rel="noopener">${t("legal")}</a><a href="https://frenchaitalents.org/politique-confidentialite" target="_blank" rel="noopener">${t("privacy")}</a></div></div><div class="w" style="margin-top:50px;color:var(--mute);font-size:13px">© 2026 French AI Talents · ${t("made_in")}</div></footer>`;
 const evc=e=>`<a class="evc glass" data-type="${e.type}"${FAT.upcoming().includes(e)?` data-pop="${e.id}"`:""} href="${FAT.link("event",e.id)}" data-reveal><div class="ph"><img src="${img(e.photo,640,380)}" alt=""><span class="badge">${FAT.type(e.type)}</span></div><div class="c"><span class="lbl">${FAT.evDate(e)}</span><h3>${L(e.title)}</h3><p class="meta">${e.date?FAT.evPlace(e):L(e.short)}</p>${e.date?"":`<p class="closed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>${closedLbl()}</p>`}</div></a>`;
 const hev=(e,i)=>`<a class="evc hev glass" data-type="${e.type}" href="${FAT.link("event",e.id)}"><div class="ph"><img src="${img(e.photo,640,380)}" alt="" loading="lazy"></div><div class="c"><div class="row"><span class="badge">${FAT.type(e.type)}</span><span class="nx"><span class="dot"></span>${FAT.evDate(e)}</span></div><h3>${L(e.title)}</h3><p class="meta">${L(e.short)}</p></div></a>`;
-const TABI={home:"M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10",events:"M4 6h16v14H4zM4 10h16M8 3v5M16 3v5",podcast:"M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4",about:"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14.5a6 6 0 0 1 3.5 5.5",contact:"M3 6h18v12H3zM3 7l9 7 9-7"};
-const tabbar=()=>`<nav class="tabbar glass" style="--n:${FAT.nav().length}" aria-label="${L({fr:"Navigation principale",en:"Main navigation"})}">${FAT.nav().map(n=>`<a href="${n.href}" class="${n.active?"active":""}"${n.active?` aria-current="page"`:""} aria-label="${n.label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${TABI[n.name]}"/></svg><span>${n.name==="about"?L({fr:"Nous",en:"Us"}):n.label}</span></a>`).join("")}</nav>`;
 const join=()=>`<div class="join nlb glass glow" data-reveal><span class="lbl">Newsletter</span><h2>${L({fr:"Reste <span class='grad'>informé.</span>",en:"Stay in <span class='grad'>the loop.</span>"})}</h2>
 <form class="nl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><input type="email" required placeholder="${L({fr:"ton@email.fr",en:"your@email.com"})}" aria-label="E-mail"><button class="btn">${L({fr:"S'abonner",en:"Subscribe"})} →</button><p data-thanks hidden class="grad">${L({fr:"Merci ! À très vite.",en:"Thanks! See you soon."})}</p></form>
 <p class="nld">${L(PODCAST?{fr:"Reçois les invitations aux podcasts, aux événements et aux appels à contributions de la communauté French AI Talents.",en:"Get invitations to podcasts, events and community calls from French AI Talents."}:{fr:"Reçois les invitations aux événements et les appels à contributions de la communauté French AI Talents.",en:"Get invitations to events and community calls from French AI Talents."})}<small>${L({fr:"Un e-mail de temps en temps, désinscription en un clic.",en:"An occasional email, unsubscribe in one click."})}</small></p>
@@ -624,7 +633,12 @@ const heroCar=()=>{const tl=document.querySelector(".hcar .tl");if(!tl)return;co
   tl.addEventListener("scroll",pick,{passive:true});pick();};
 /* French typography: straight apostrophes become curly ones in rendered text (never in code or attributes) */
 const typo=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.nodeValue.includes("'"))n.nodeValue=n.nodeValue.replace(/'/g,"\u2019");}};
-FAT.start(r=>{document.getElementById("root").innerHTML=header()+`<main>${(r.name==="podcast"&&!PODCAST?views.home:views[r.name]||views.home)(r.id)}</main>`+footer()+tabbar();},{after(){
+const closeMenu=()=>document.body.classList.remove("menu-open");
+/* Capture phase: a tap outside the open menu only closes it */
+document.addEventListener("click",e=>{if(!document.body.classList.contains("menu-open"))return;if(!e.target.closest("header .hd")){e.preventDefault();e.stopPropagation();closeMenu();}else if(e.target.closest(".mm a"))closeMenu();},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+new MutationObserver(()=>document.querySelector("[data-menu]")?.setAttribute("aria-expanded",document.body.classList.contains("menu-open"))).observe(document.body,{attributes:true,attributeFilter:["class"]});
+FAT.start(r=>{document.getElementById("root").innerHTML=header()+`<main>${(r.name==="podcast"&&!PODCAST?views.home:views[r.name]||views.home)(r.id)}</main>`+footer();},{after(){
   tilt();stackFx();heroCar();
   typo(document.getElementById("root"));
 }});
