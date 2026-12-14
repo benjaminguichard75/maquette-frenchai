@@ -228,9 +228,11 @@ footer a:hover{color:var(--fg)}
 .hev:hover .ph,.hev.on .ph,.hev:focus-visible .ph{opacity:1;filter:none}
 .hev:hover .ph img,.hev.on .ph img{transform:none}
 /* Boutons : reflet qui traverse, remplissage du bouton secondaire, enfoncement au clic */
-.btn{border:0;cursor:pointer;font-weight:600;transition:filter .15s,box-shadow .15s}
-.btn:hover{filter:brightness(.86)}
-.btn.g:hover{filter:none;box-shadow:0 0 0 1px var(--fg) inset}
+.btn{border:0;cursor:pointer;font-weight:600;transition:background-position .35s ease-out,background-color .25s,box-shadow .25s}
+/* hover: the gradient slides slightly towards the light blue */
+.btn:not(.g):not(.off){background-image:linear-gradient(90deg,var(--c1),var(--c2) 54%,var(--c3));background-size:185% 100%}
+.btn:not(.g):not(.off):hover{background-position:45% 0}
+.btn.g:hover{background-color:rgba(var(--c1r),.16);box-shadow:0 0 0 1px rgba(var(--c3r),.6) inset}
 .btn .arr{font-style:normal;display:inline-block;margin-left:-2px;transition:transform .2s ease-out}
 .btn:hover .arr{transform:translateX(4px)}
 .btn:focus-visible,nav.n a:focus-visible,.hev:focus-visible{outline:2px solid var(--c3);outline-offset:3px}
