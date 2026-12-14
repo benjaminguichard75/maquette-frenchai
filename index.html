@@ -228,13 +228,12 @@ footer a:hover{color:var(--fg)}
 .hev:hover .ph,.hev.on .ph,.hev:focus-visible .ph{opacity:1;filter:none}
 .hev:hover .ph img,.hev.on .ph img{transform:none}
 /* Boutons : reflet qui traverse, remplissage du bouton secondaire, enfoncement au clic */
-.btn{border:0;cursor:pointer;font-weight:600;transition:background-position .6s ease,box-shadow .3s}
-/* hover: the brand gradient, blue to cyan, slides in from the left with a soft edge */
-.btn:not(.off){background-image:linear-gradient(90deg,#1D4DFF 0,#2E8BFF 18%,#1795c4 33%,var(--c1) 66%);background-size:300% 100%;background-position:100% 0}
-.btn:not(.off):hover{background-position:0 0}
-.btn:not(.g):not(.off){background-image:linear-gradient(90deg,#1D4DFF 0,#2E8BFF 18%,#1795c4 33%,var(--c1) 66%,var(--c2))}
-.btn.g:not(.off){background-image:linear-gradient(90deg,#1D4DFF 0,#2E8BFF 18%,#1795c4 33%,transparent 66%);transition:background-position .6s ease,color .3s,box-shadow .3s}
-.btn.g:not(.off):hover{color:#fff}
+.btn{border:0;cursor:pointer;font-weight:600;transition:background-size .5s cubic-bezier(.3,0,.2,1),color .3s,box-shadow .3s}
+/* hover: the brand colours open from the centre towards both sides, with soft edges */
+.btn:not(.off){--open:linear-gradient(90deg,transparent,#2E8BFF 18%,#1795c4 50%,#2E8BFF 82%,transparent);background-image:var(--open),linear-gradient(90deg,var(--c1),var(--c2));background-repeat:no-repeat;background-position:50% 0,0 0;background-size:0 100%,100% 100%}
+.btn:not(.off):hover{background-size:170% 100%,100% 100%}
+.btn.g:not(.off){background-image:var(--open);background-position:50% 0;background-size:0 100%}
+.btn.g:not(.off):hover{background-size:170% 100%;color:#fff}
 .btn .arr{font-style:normal;display:inline-block;margin-left:-2px;transition:transform .2s ease-out}
 .btn:hover .arr{transform:translateX(4px)}
 .btn:focus-visible,nav.n a:focus-visible,.hev:focus-visible{outline:2px solid var(--c3);outline-offset:3px}
