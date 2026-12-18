@@ -213,8 +213,7 @@ footer a:hover{color:var(--fg)}
 .hnext:focus-visible{outline:2px solid var(--c3);outline-offset:4px;border-radius:99px}
 /* a short stroke travels around the pill's border */
 .hnext svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.hnext rect{fill:none;stroke:var(--c2);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:14 86;animation:hnx 4s linear infinite}
-@keyframes hnx{to{stroke-dashoffset:-100}}
+.hnext path{fill:none;stroke:var(--c2);stroke-width:1.5;stroke-linecap:round}
 @media(prefers-reduced-motion:reduce){.hnext svg{display:none}}
 .hcta .btn{border-radius:10px;padding:13px 22px;font-size:14px;font-weight:500;letter-spacing:0;box-shadow:none}
 .hcta .btn:not(.g){background:var(--c1)}
@@ -501,7 +500,7 @@ const tilt=()=>document.querySelectorAll(".tile,.evc").forEach(el=>{el.onmousemo
 
 const views={
 home(){const n=FAT.next();return `
-<section class="hero"><div class="w"><a class="hnext" href="${FAT.link("events")}"><span>${(t=>L({fr:"Bientôt",en:"Coming soon"})+" · "+(t.length>1?t.slice(0,-1).join(", ")+L({fr:" et ",en:" and "})+t[t.length-1]:t.join("")))(FAT.upcoming().map(e=>{const s=L(e.title);return s[0].toLowerCase()+s.slice(1)}))}</span><svg aria-hidden="true"><rect width="100%" height="100%" rx="999" pathLength="100"/></svg></a>
+<section class="hero"><div class="w"><a class="hnext" href="${FAT.link("events")}"><span>${(t=>L({fr:"Bientôt",en:"Coming soon"})+" · "+(t.length>1?t.slice(0,-1).join(", ")+L({fr:" et ",en:" and "})+t[t.length-1]:t.join("")))(FAT.upcoming().map(e=>{const s=L(e.title);return s[0].toLowerCase()+s.slice(1)}))}</span><svg aria-hidden="true"><path/></svg></a>
 <h1>${L({fr:"L'IA comme point commun. <br class='hbr'><span class='grad'>L'humain comme force.</span>",en:"AI as our common ground. <br class='hbr'><span class='grad'>People as our strength.</span>"})}</h1><p>${L(V.pitch)}</p><div class="hcta"><a class="btn" href="${FAT.whatsapp}" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>${t("cta_join")}</a><a class="btn g" href="${FAT.link("events")}">${t("see_events")}</a></div></div>
 <div class="w hcar"><div class="hch"><span class="lbl">${L({fr:"Nos prochains événements",en:"Our upcoming events"})}</span><a class="lbl" href="${FAT.link("events")}">${t("see_all")} →</a></div><div class="tl">${FAT.upcoming().map(hev).join("")}</div></div></section>
 ${ptop()}
@@ -655,9 +654,19 @@ const closeMenu=()=>document.body.classList.remove("menu-open");
 document.addEventListener("click",e=>{if(!document.body.classList.contains("menu-open"))return;if(!e.target.closest("header .hd")){e.preventDefault();e.stopPropagation();closeMenu();}else if(e.target.closest(".mm a"))closeMenu();},true);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 new MutationObserver(()=>document.querySelector("[data-menu]")?.setAttribute("aria-expanded",document.body.classList.contains("menu-open"))).observe(document.body,{attributes:true,attributeFilter:["class"]});
+/* Hero pill: draw its outline as a real path and move a fixed-length stroke along it at constant speed */
+let hnRO;
+const hnRing=()=>{const a=document.querySelector(".hero .hnext"),p=a&&a.querySelector("path");if(!p)return;
+  const draw=()=>{const w=a.offsetWidth,h=a.offsetHeight;if(!w||!h)return;const i=.75,r=h/2-i;
+    p.setAttribute("d",`M${h/2} ${i}H${w-h/2}A${r} ${r} 0 0 1 ${w-h/2} ${h-i}H${h/2}A${r} ${r} 0 0 1 ${h/2} ${i}Z`);
+    const L=p.getTotalLength(),seg=Math.min(60,L*.15);p.style.strokeDasharray=`${seg} ${L-seg}`;
+    p.getAnimations().forEach(x=>x.cancel());
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+    p.animate([{strokeDashoffset:0},{strokeDashoffset:-L}],{duration:L/160*1000,iterations:Infinity,easing:"linear"});};
+  hnRO&&hnRO.disconnect();hnRO=new ResizeObserver(draw);hnRO.observe(a);draw();};
 /* Duplicate each text-only button label so it can roll on hover */
 const rollLabels=()=>document.querySelectorAll(".btn:not(.off)").forEach(b=>{if(b.children.length||!b.textContent.trim())return;const r=document.createElement("span");r.className="roll";for(let i=0;i<2;i++){const c=document.createElement("span");c.textContent=b.textContent.trim();if(i)c.setAttribute("aria-hidden","true");r.appendChild(c)}b.textContent="";b.appendChild(r)});
-FAT.start(r=>{document.getElementById("root").innerHTML=header()+`<main>${(r.name==="podcast"&&!PODCAST?views.home:views[r.name]||views.home)(r.id)}</main>`+footer();},{after(){rollLabels();
+FAT.start(r=>{document.getElementById("root").innerHTML=header()+`<main>${(r.name==="podcast"&&!PODCAST?views.home:views[r.name]||views.home)(r.id)}</main>`+footer();},{after(){rollLabels();hnRing();
   tilt();stackFx();heroCar();
   typo(document.getElementById("root"));
 }});
