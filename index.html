@@ -273,11 +273,13 @@ a.pt:hover{transform:translateY(-6px) scale(1.06) rotate(-1.5deg);box-shadow:0 2
 /* ===== Bloc "Restez informés" ===== */
 .join.nlb{display:block;text-align:center;padding:clamp(40px,6vw,84px) clamp(22px,5vw,70px)}
 .nlb>*{position:relative;z-index:2}
-.nlb h2{margin:16px 0 30px}
-.nl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:680px;margin:0 auto;padding:8px 8px 8px 22px;border-radius:99px;background:rgba(var(--fgr),.06);border:1px solid var(--edge);transition:border-color .3s,box-shadow .3s}
-.nl:focus-within{border-color:var(--c2);box-shadow:0 0 0 4px rgba(var(--c2r),.22)}
-.nl svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--mute);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.nl input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:400 17px "Poppins"}
+.nlb h2{margin:16px 0 34px;font-weight:300;letter-spacing:-.035em}
+.nlb h2 .grad{background:none;color:var(--c2);font-weight:400}
+.nl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:560px;margin:0 auto;padding:6px 6px 6px 18px;border-radius:14px;background:rgba(var(--fgr),.03);border:1px solid var(--edge);transition:border-color .25s}
+.nl:focus-within{border-color:rgba(var(--fgr),.32)}
+.nl svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--mute);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.nl input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--fg);font:300 15px "Poppins"}
+.nl .btn{padding:11px 20px;border-radius:10px;background:var(--fg);color:var(--bg);box-shadow:none;font-weight:500;font-size:13px;letter-spacing:.01em}
 .nl input::placeholder{color:var(--mute)}
 .nl p{flex-basis:100%;font-weight:600;padding:4px 0 8px}
 .nld{max-width:560px;margin:22px auto 30px;color:var(--soft)}
@@ -294,7 +296,7 @@ a.pt:hover{transform:translateY(-6px) scale(1.06) rotate(-1.5deg);box-shadow:0 2
 .kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
 .kw span{padding:7px 14px;border-radius:99px;border:1px solid rgba(var(--c3r),.35);background:rgba(var(--c1r),.14);font:500 12px "Poppins";letter-spacing:.04em;color:var(--soft2)}
 @media(max-width:960px){.pt{width:140px;height:74px;margin-right:14px;padding:10px 14px;border-radius:18px}.kw{margin-top:20px;gap:6px}.kw span{font-size:11px;padding:5px 11px}
-  .nl{padding:8px;border-radius:26px}.nl svg{margin-left:10px}.nl .btn{flex:1 0 100%;justify-content:center}.nl input{padding:8px 0}}
+  .nl{padding:6px;border-radius:14px}.nl svg{margin-left:12px}.nl .btn{flex:1 0 100%;justify-content:center}.nl input{padding:8px 0}}
 @media(max-width:960px){
   .hch{padding-right:32px}
   .aurora{animation:none}
@@ -475,7 +477,7 @@ const footer=()=>`<footer><div class="w g"><div><div class="flogo">${logo("logo"
 const evc=e=>`<a class="evc glass" data-type="${e.type}"${FAT.upcoming().includes(e)?` data-pop="${e.id}"`:""} href="${FAT.link("event",e.id)}" data-reveal><div class="ph"><img src="${img(e.photo,640,380)}" alt=""><span class="badge">${FAT.type(e.type)}</span></div><div class="c"><span class="lbl">${FAT.evDate(e)}</span><h3>${L(e.title)}</h3><p class="meta">${e.date?FAT.evPlace(e):L(e.short)}</p>${e.date?"":`<p class="closed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>${closedLbl()}</p>`}</div></a>`;
 const hev=(e,i)=>`<a class="evc hev glass" data-type="${e.type}" href="${FAT.link("event",e.id)}"><div class="ph"><img src="${img(e.photo,640,380)}" alt="" loading="lazy"></div><div class="c"><div class="row"><span class="badge">${FAT.type(e.type)}</span><span class="nx"><span class="dot"></span>${FAT.evDate(e)}</span></div><h3>${L(e.title)}</h3><p class="meta">${L(e.short)}</p></div></a>`;
 const join=()=>`<div class="join nlb glass glow" data-reveal><span class="lbl">Newsletter</span><h2>${L({fr:"Reste <span class='grad'>informé.</span>",en:"Stay in <span class='grad'>the loop.</span>"})}</h2>
-<form class="nl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><input type="email" required placeholder="${L({fr:"ton@email.fr",en:"your@email.com"})}" aria-label="E-mail"><button class="btn">${L({fr:"S'abonner",en:"Subscribe"})} →</button><p data-thanks hidden class="grad">${L({fr:"Merci ! À très vite.",en:"Thanks! See you soon."})}</p></form>
+<form class="nl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><input type="email" required placeholder="${L({fr:"ton@email.fr",en:"your@email.com"})}" aria-label="E-mail"><button class="btn">${L({fr:"S'abonner",en:"Subscribe"})}</button><p data-thanks hidden class="grad">${L({fr:"Merci ! À très vite.",en:"Thanks! See you soon."})}</p></form>
 <p class="nld">${L(PODCAST?{fr:"Reçois les invitations aux podcasts, aux événements et aux appels à contributions de la communauté French AI Talents.",en:"Get invitations to podcasts, events and community calls from French AI Talents."}:{fr:"Reçois les invitations aux événements et les appels à contributions de la communauté French AI Talents.",en:"Get invitations to events and community calls from French AI Talents."})}<small>${L({fr:"Un e-mail de temps en temps, désinscription en un clic.",en:"An occasional email, unsubscribe in one click."})}</small></p>
 <div class="soc"><a class="sp" href="${FAT.socials.linkedin}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M6.2 9.4h2.6V18H6.2zM7.5 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.6 9.4h2.5v1.2c.4-.7 1.3-1.4 2.7-1.4 2.6 0 3 1.7 3 3.9V18h-2.6v-4.3c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2V18h-2.6z"/></svg>LinkedIn</a><a class="sp" href="${FAT.socials.discord}" target="_blank" rel="noopener"><img src="assets/social/discord.svg" alt="">Discord</a><a class="sp" href="${FAT.whatsapp}" target="_blank" rel="noopener"><img src="assets/social/whatsapp.svg" alt="">WhatsApp</a></div>
 <div class="soc lk"><a class="sp" href="${FAT.link("about")}">${t("mission")}</a>${PODCAST?`<a class="sp" href="${FAT.link("podcast")}">Podcast</a>`:""}<a class="sp" href="${FAT.whatsapp}" target="_blank" rel="noopener">${L({fr:"Rejoindre la communauté",en:"Join the community"})} ↗</a></div></div>`;
