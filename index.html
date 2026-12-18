@@ -44,7 +44,7 @@ header{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:40;wi
 nav.n{display:flex;gap:4px}
 nav.n a{padding:8px 16px;border-radius:99px;font-size:14px;color:var(--mute);transition:.3s}
 nav.n a:hover{color:var(--fg)}
-nav.n a.active{background:rgba(var(--fgr),.1);color:var(--fg)}
+nav.n a.active{color:var(--fg)}
 .hr{display:flex;gap:10px;align-items:center}
 .lang{display:flex;background:rgba(var(--fgr),.06);border-radius:99px;padding:3px}
 .lang button{background:none;border:0;color:var(--mute);font:500 11px "Poppins";padding:6px 10px;border-radius:99px;cursor:pointer}
@@ -246,11 +246,10 @@ footer a:hover{color:var(--fg)}
 .btn:focus-visible,nav.n a:focus-visible,.hev:focus-visible{outline:2px solid var(--c3);outline-offset:3px}
 /* Navigation : pastille qui se déploie et point lumineux */
 nav.n a{position:relative;isolation:isolate}
-nav.n a:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:99px;background:linear-gradient(90deg,rgba(var(--c1r),.38),rgba(var(--c3r),.24));opacity:0;transform:scale(.6);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
-nav.n a:hover:before{opacity:1;transform:none}
-nav.n a:after{content:"";position:absolute;left:50%;bottom:2px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--c3);box-shadow:0 0 8px var(--c3);transform:scale(0);transition:transform .3s}
-nav.n a:hover:after,nav.n a.active:after{transform:scale(1)}
-nav.n a:hover{transform:translateY(-1px)}
+/* hover: a blue line draws itself under the link from left to right; the active page keeps it */
+nav.n a:after{content:"";position:absolute;left:16px;right:16px;bottom:3px;height:2px;border-radius:2px;background:var(--c2);transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+nav.n a:hover:after,nav.n a.active:after{transform:none}
+@media(prefers-reduced-motion:reduce){nav.n a:after{transition:none}}
 /* Barre d'onglets fixe en bas, sur mobile */
 @media(max-width:960px){
   .hr .btn{display:inline-flex;padding:9px 14px}
