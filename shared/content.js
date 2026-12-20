@@ -84,6 +84,14 @@ FAT.formats = [
 
 FAT.events = [
   {
+    id: "rewind-2026", type: "afterwork", status: "past", date: "2026-12-17", photo: "rewind", videos: ["rewind1", "rewind2", "rewind3", "rewind4"],
+    title: { fr: "Rewind 2026", en: "Rewind 2026" },
+    short: { fr: "Les fails et les wins de l'année, avec We Are Founders.", en: "The year's fails and wins, with We Are Founders." },
+    place: { fr: "Kafé HEXA, Paris", en: "Kafé HEXA, Paris" }, time: "19:00 – 23:00", level: { fr: "Ouvert à tous", en: "Open to all" },
+    people: { fr: "Environ 30", en: "About 30" },
+    desc: { fr: "We Are Founders × French AI Talents : le dernier afterwork de 2026. Chacun a raconté son année telle qu'elle s'est vraiment passée, les réussites, les échecs et ce qu'on en a appris, sur des post-it collés au mur, avant un temps de networking. Pas de pitch, pas de mode LinkedIn.", en: "We Are Founders × French AI Talents: the last afterwork of 2026. Everyone shared their year as it really went, the wins, the fails and the lessons, on post-its stuck to the wall, followed by networking. No pitch, no LinkedIn mode." },
+  },
+  {
     id: "escalade-novembre", type: "climb", status: "past", date: "2026-11-22", photo: "bouldering", photo2: "climbOutdoor", attendees: 34,
     title: { fr: "Bloc & IA", en: "Bouldering & AI" },
     short: { fr: "34 grimpeurs, 0 chute grave, 1000 discussions.", en: "34 climbers, 0 bad falls, 1,000 conversations." },

@@ -404,6 +404,11 @@ footer{margin-top:0;padding:clamp(48px,6vw,80px) 0 40px}
   body.menu-open .mm nav a{opacity:1;transform:none;transition-delay:calc(.08s + var(--i)*.05s)}
 }
 @media(prefers-reduced-motion:reduce){.mm,.mm nav a,.wv g{transition:none!important}}
+/* Fiche événement : bande de vidéos verticales (souvenirs de la soirée) */
+.vstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
+.vstrip>div{overflow:hidden;aspect-ratio:9/16;padding:0}
+.vstrip video{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:960px){.vstrip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-right:-32px;padding-right:32px;scrollbar-width:none}.vstrip::-webkit-scrollbar{display:none}.vstrip>div{flex:0 0 58vw;scroll-snap-align:start}}
 </style>
 </head>
 <body>
@@ -447,6 +452,7 @@ const TIMELINE=[
 {date:{fr:"Juin 2026",en:"June 2026"},text:{fr:"Soirée de lancement sur une péniche.",en:"Launch party on a barge."}},
 {date:{fr:"Sept. 2026",en:"Sept. 2026"},text:PODCAST?{fr:"Premier run club et premier épisode du podcast.",en:"First run club and first podcast episode."}:{fr:"Premier run club.",en:"First run club."}},
 {date:{fr:"Nov. 2026",en:"Nov. 2026"},text:{fr:"Première sortie escalade.",en:"First climbing session."}},
+{date:{fr:"Déc. 2026",en:"Dec. 2026"},text:{fr:"Rewind 2026, avec We Are Founders.",en:"Rewind 2026, with We Are Founders."}},
 {date:{fr:"Bientôt",en:"Coming soon"},text:{fr:"Padel, afterwork et Coworking IA Chill.",en:"Padel, afterwork and Chill AI Coworking."}},
 {date:{fr:"2027",en:"2027"},text:{fr:"Nouvelles villes, et porter la voix des jeunes talents français de l'IA à l'international.",en:"New cities, and carrying the voice of young French AI talent abroad."}}];
 /* Real partners and board photos, taken from frenchaitalents.org */
@@ -510,11 +516,11 @@ events(){return `<div class="w"><div class="phead"><span class="lbl">${L({fr:"En
 <div data-filter-group="#ev"><div class="filters glass"><button data-filter="all" class="is-active">${t("all")}</button>${Object.keys(FAT.types).map(k=>`<button data-filter="${k}">${FAT.type(k)}</button>`).join("")}</div></div>
 <div id="ev"><div class="evg">${FAT.upcoming().map(evc).join("")}</div><p class="lbl" style="margin:48px 0 16px">${t("past")}</p><div class="evg">${FAT.past().map(evc).join("")}</div></div></div><div class="gap"></div>`;},
 event(id){const e=FAT.event(id)||FAT.next(),up=FAT.upcoming().includes(e);return `<div class="w"><div class="dhero"><a class="lbl" href="${FAT.link("events")}">← ${t("back")}</a><div style="margin-top:30px"><span class="chip glass" style="margin:0"><b>${FAT.type(e.type).toUpperCase()}</b>${up?`<span class="dot"></span>${t("upcoming")}`:t("past")}</span></div><h1>${L(e.title)}</h1><p style="font-size:21px;color:var(--soft);max-width:720px">${L(e.short)}</p></div>
-<div class="glass dph" data-reveal><img src="${img(e.photo,1600,920)}" alt=""></div>
+${e.videos?`<div class="vstrip" data-reveal>${e.videos.map(v=>`<div class="glass"><video src="assets/video/${v}.mp4" poster="assets/video/${v}.jpg" autoplay muted loop playsinline preload="metadata"></video></div>`).join("")}</div>`:`<div class="glass dph" data-reveal><img src="${img(e.photo,1600,920)}" alt=""></div>`}
 <div class="dbody"><div><div class="glass dcard"><span class="lbl">${L({fr:"Le concept",en:"The idea"})}</span><p style="font-size:19px;margin-top:14px;color:var(--soft2)">${L(e.desc)}</p></div>
 ${e.program?`<div class="glass dcard"><span class="lbl">${t("program")}</span><div class="prog" style="margin-top:16px">${e.program.map(p=>`<div><b>${p.t}</b><span>${L(p)}</span></div>`).join("")}</div></div>`:""}
-${e.bring?`<div class="glass dcard"><span class="lbl">${t("bring")}</span><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">${L(e.bring).map(b=>`<span class="glass" style="padding:8px 16px;border-radius:99px;font-size:15px">${b}</span>`).join("")}</div></div>`:""}<div class="glass dcard dph2"><img src="${img(e.photo2,900,500)}" alt="" loading="lazy"></div></div>
-<aside class="facts glass glow">${[[t("when"),FAT.evDate(e)],[t("time"),e.time],[t("where"),e.date?FAT.evPlace(e):L({fr:"Paris, lieu à confirmer",en:"Paris, venue TBC"})],[t("level"),L(e.level)],[t("price"),e.date?t("free"):""],[t("spots"),e.spots],[L({fr:"Inscription",en:"Sign-up"}),up&&!e.date?L({fr:"Pas encore ouverte",en:"Not open yet"}):""]].filter(x=>x[1]).map(([k,v])=>`<div><span>${k}</span><b style="text-align:right">${v}</b></div>`).join("")}
+${e.bring?`<div class="glass dcard"><span class="lbl">${t("bring")}</span><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">${L(e.bring).map(b=>`<span class="glass" style="padding:8px 16px;border-radius:99px;font-size:15px">${b}</span>`).join("")}</div></div>`:""}${e.photo2?`<div class="glass dcard dph2"><img src="${img(e.photo2,900,500)}" alt="" loading="lazy"></div>`:""}</div>
+<aside class="facts glass glow">${[[t("when"),FAT.evDate(e)],[t("time"),e.time],[t("where"),e.date?FAT.evPlace(e):L({fr:"Paris, lieu à confirmer",en:"Paris, venue TBC"})],[t("level"),L(e.level)],[t("price"),e.date?t("free"):""],[t("spots"),e.spots],[L({fr:"Participants",en:"Attendees"}),L(e.people)],[L({fr:"Inscription",en:"Sign-up"}),up&&!e.date?L({fr:"Pas encore ouverte",en:"Not open yet"}):""]].filter(x=>x[1]).map(([k,v])=>`<div><span>${k}</span><b style="text-align:right">${v}</b></div>`).join("")}
 ${up?`<div class="regw">${regBlock(e)}${e.date?"":`<a class="btn g" href="${FAT.whatsapp}" target="_blank" rel="noopener">${L({fr:"Être averti sur WhatsApp",en:"Get notified on WhatsApp"})} ↗</a>`}</div><p class="regn">${e.date?t("register_note"):closedNote()}</p>`:""}</aside></div>
 <div class="sec"><div class="th"><h2>${t("other_events")}</h2></div><div class="evg">${FAT.events.filter(x=>x.id!==e.id).slice(0,3).map(evc).join("")}</div></div></div>`;},
 podcast(){return `<div class="w"><div class="phead"><span class="lbl">YouTube · Spotify</span><h1 style="margin-top:16px">Pod<span class="grad">cast</span></h1><p style="font-size:20px;color:var(--soft);max-width:680px;margin-top:20px">${L({fr:"Chaque mois, on donne la parole à celles et ceux qui construisent l'IA française. Une question de la communauté par épisode. Des Golden Tickets pour visiter leurs bureaux.",en:"Every month, we hand the mic to the people building French AI. One community question per episode. Golden Tickets to visit their offices."})}</p></div>
