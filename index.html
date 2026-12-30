@@ -68,7 +68,7 @@ nav.n a.active{color:var(--fg)}
 /* stacked cards: each card sticks, the next one slides over it */
 /* mission stack: a pinned accordion, one panel open per scroll step */
 .stack{padding:0;background:linear-gradient(transparent,var(--bg) 80px)}.stack .dwell{height:100vh}
-.stack .acc{display:flex;flex-direction:column;justify-content:flex-start;position:sticky;top:80px;height:500px;padding-top:24px}
+.stack .acc{display:flex;flex-direction:column;justify-content:flex-start;position:sticky;top:80px;padding-top:24px}
 .sc{border-top:1px solid var(--edge)}.sc:last-child{border-bottom:1px solid var(--edge)}
 .scard{padding:32px 0}
 .scard h2{font:300 clamp(34px,3.2vw,46px)/1.1 "Poppins";letter-spacing:-.035em;margin:0;opacity:.35;transition:opacity .4s}
@@ -408,7 +408,7 @@ footer{margin-top:0;padding:clamp(48px,6vw,80px) 0 40px}
 @media(max-width:960px){
   .ptop{padding-bottom:0}
   .stack .dwell{height:100svh}
-  .stack .acc{top:64px;height:440px;margin-inline:calc(50% - 50vw);padding:24px 32px 0}
+  .stack .acc{top:64px;margin-inline:calc(50% - 50vw);padding:24px 32px 0}
   .scard{padding:22px 0}
   .scard h2{font-size:clamp(31px,9.2vw,36px);line-height:1.05}
   .scard .stx{font-size:min(5.2vw,2.8svh,20px);margin-top:14px}
@@ -478,6 +478,8 @@ footer{margin-top:0;padding:clamp(48px,6vw,80px) 0 40px}
   .ptop.ptop{padding:104px 0 8px}
   .ptop.ptop .pth{margin-bottom:20px}
 }
+/* formats start right after the accordion */
+.sec:has(.bento){padding-top:48px}
 </style>
 </head>
 <body>
