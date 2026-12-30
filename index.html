@@ -66,14 +66,19 @@ nav.n a.active{color:var(--fg)}
 @keyframes pl{50%{opacity:.3}}
 @keyframes wh{to{transform:translate(-50%,10px);opacity:0}}
 /* stacked cards: each card sticks, the next one slides over it */
-.stack{padding:8vh 0 6vh}.stack .dwell{height:35vh}
-.sc{position:sticky;top:0;height:100vh;display:flex;align-items:center}
-.sc:nth-child(2) .scard{margin-top:44px}.sc:nth-child(3) .scard{margin-top:88px}
-.scard{--p:0;width:100%;padding:clamp(34px,6vw,90px);border-radius:32px;background:rgba(var(--bgr),.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(var(--fgr),.13);box-shadow:0 -24px 80px -30px rgba(0,0,0,.55),0 0 80px -40px rgba(var(--c1r),.6);transform:scale(calc(1 - var(--p)*.06));transform-origin:50% 0;opacity:calc(1 - var(--p)*.3);will-change:transform,opacity}
-.scard>*{opacity:calc(1 - var(--p)*1.25)}
-.scard h2{font:300 clamp(36px,5vw,76px)/1 "Poppins";letter-spacing:-.035em;margin:0}
-.scard .stx{font:300 clamp(20px,2.2vw,32px)/1.45 "Poppins";color:var(--soft);max-width:860px;margin-top:24px}
+/* mission stack: a pinned accordion, one panel open per scroll step */
+.stack{padding:0}.stack .dwell{height:150vh}
+.stack .acc{display:flex;flex-direction:column;justify-content:center;position:sticky;top:0;height:100vh;padding-top:80px;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+.sc{border-top:1px solid var(--edge)}.sc:last-child{border-bottom:1px solid var(--edge)}
+.scard{padding:32px 0}
+.scard h2{font:300 clamp(34px,3.2vw,46px)/1.1 "Poppins";letter-spacing:-.035em;margin:0;opacity:.35;transition:opacity .4s}
+.scard .stx{font:300 clamp(19px,1.7vw,24px)/1.5 "Poppins";color:var(--soft);max-width:860px;margin-top:16px}
 .scard .stx b{font-weight:300}
+.fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s,visibility .5s}
+.fold>div{overflow:hidden}
+.fold .btn{margin-top:24px!important}
+.sc.on h2{opacity:1}.sc.on .fold{grid-template-rows:1fr;visibility:visible}
+@media(prefers-reduced-motion:reduce){.fold,.scard h2{transition:none}}
 .sec{padding:120px 0}
 .th{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:50px;flex-wrap:wrap}
 .th h2{font:400 clamp(36px,5vw,76px)/1 "Poppins";letter-spacing:-.035em}
@@ -280,7 +285,6 @@ a.pt:hover{transform:translateY(-6px) scale(1.06) rotate(-1.5deg);box-shadow:0 2
   .hch{padding-right:32px}
   .aurora{animation:none}
   .phead{padding:116px 0 40px}
-  .sc{height:100svh;padding:76px 0 96px}.sc:nth-child(2) .scard{margin-top:16px}.sc:nth-child(3) .scard{margin-top:32px}
 }
 @media(max-width:520px){
   .hero .chip{display:none}
@@ -288,7 +292,6 @@ a.pt:hover{transform:translateY(-6px) scale(1.06) rotate(-1.5deg);box-shadow:0 2
   .hero{padding-top:108px}
   .hero h1{font-size:clamp(20px,5.9vw,25px)}
   .hev{--ch:clamp(136px,calc(100svh - 565px),300px)}
-  .scard{padding:24px;border-radius:24px}.scard h2{font-size:clamp(31px,9.2vw,36px)}.scard .stx{font-size:19px;margin-top:16px}
   .lang button{padding:9px 9px}
 }
 @media(max-width:380px){.hev{--ch:clamp(124px,calc(100svh - 534px),280px)}}
@@ -305,7 +308,6 @@ a.pt:hover{transform:translateY(-6px) scale(1.06) rotate(-1.5deg);box-shadow:0 2
 .ptop{padding:6px 0 30px}
 .ptop .plbl{margin-bottom:8px}
 .ptop .pt{width:150px;height:76px;padding:11px 16px;border-radius:18px;margin-right:18px}
-.stack{padding-top:2vh}
 
 /* ===== Un seul bandeau partenaires : chaque logo une seule fois à l'écran ===== */
 .pdup{display:flex}
@@ -321,7 +323,6 @@ a.pt:hover{transform:translateY(-6px) scale(1.06) rotate(-1.5deg);box-shadow:0 2
 .sec{padding:var(--sy) 0}
 .sec+.sec{padding-top:0}
 .gap{height:var(--sy)}
-.stack{padding-bottom:0}
 .th{margin-bottom:var(--hy);gap:16px 30px}
 .phead{padding:clamp(116px,13vw,168px) 0 clamp(32px,4vw,56px)}
 .dhero{padding:clamp(116px,12vw,156px) 0 clamp(28px,3.4vw,48px)}
@@ -403,24 +404,16 @@ footer{margin-top:0;padding:clamp(48px,6vw,80px) 0 40px}
   .hev h3{margin:0 0 2px;text-shadow:none}
 }
 @media(max-width:380px){.hero{padding-top:104px}.hero p{font-size:15px}}
-/* mobile stack: a pinned accordion, one panel open per scroll step; the wrapper is inert on desktop */
-.acc{display:contents}
+/* phones: full-bleed pinned panel just under the header */
 @media(max-width:960px){
-  /* panels stick just under the header, so no large top padding is needed above the first one */
-  .stack{padding-top:0}.ptop{padding-bottom:0}
+  .ptop{padding-bottom:0}
   .stack .dwell{height:150svh}
-  .stack .acc{display:flex;flex-direction:column;justify-content:center;position:sticky;top:64px;height:calc(100lvh - 64px);margin-inline:calc(50% - 50vw);padding:0 32px calc(100lvh - 100svh);background:var(--bg)}
-  .stack .sc{position:static;display:block;height:auto;padding:0;border-top:1px solid var(--edge)}
-  .stack .sc:last-child{border-bottom:1px solid var(--edge)}
-  .stack .sc .scard{--p:0!important;margin:0;padding:22px 0;background:none;border:0;border-radius:0;box-shadow:none;transform:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-  .stack .scard h2{font-size:clamp(31px,9.2vw,36px);line-height:1.05;opacity:.35;transition:opacity .4s}
-  .stack .scard .stx{font-size:min(5.2vw,2.8svh,20px);margin-top:14px}
-  .stack .fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s,visibility .5s}
-  .stack .fold>div{overflow:hidden}
-  .stack .fold .btn{margin-top:22px!important}
-  .stack .sc.on h2{opacity:1}.stack .sc.on .fold{grid-template-rows:1fr;visibility:visible}
+  .stack .acc{top:64px;height:calc(100lvh - 64px);margin-inline:calc(50% - 50vw);padding:0 32px calc(100lvh - 100svh);box-shadow:none;clip-path:none}
+  .scard{padding:22px 0}
+  .scard h2{font-size:clamp(31px,9.2vw,36px);line-height:1.05}
+  .scard .stx{font-size:min(5.2vw,2.8svh,20px);margin-top:14px}
+  .fold .btn{margin-top:22px!important}
 }
-@media(prefers-reduced-motion:reduce){.stack .fold,.stack .scard h2{transition:none}}
 /* mobile formats: a plain list with thumbnails */
 @media(max-width:960px){
   .sec:has(.bento){background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
@@ -479,7 +472,7 @@ footer{margin-top:0;padding:clamp(48px,6vw,80px) 0 40px}
 }
 /* desktop: calmer section titles and more air between the home blocks */
 @media(min-width:961px){
-  .th h2,.hch h2,.ptop .pth h2,.scard h2{font-size:clamp(34px,3.2vw,46px);line-height:1.1}
+  .th h2,.hch h2,.ptop .pth h2{font-size:clamp(34px,3.2vw,46px);line-height:1.1}
   .hero .hcar.hcar{margin-top:112px}
   .hero .hch.hch{margin-bottom:28px}
   .ptop.ptop{padding:104px 0 40px}
@@ -696,9 +689,9 @@ function frame(){
 frame();
 
 /* stacked cards: a card recedes while the next one covers it */
-const stackFx=()=>{const sc=document.querySelectorAll(".stack .sc"),acc=document.querySelector(".stack .acc");
-  if(acc){const q=(64-acc.parentElement.getBoundingClientRect().top)/(acc.parentElement.offsetHeight-acc.offsetHeight),on=Math.max(0,Math.min(sc.length-1,Math.floor(q*sc.length)));sc.forEach((el,i)=>el.classList.toggle("on",i===on));}
-  sc.forEach((el,i)=>{const nx=sc[i+1];if(!nx)return;const p=Math.min(1,Math.max(0,1-nx.getBoundingClientRect().top/innerHeight));el.firstElementChild.style.setProperty("--p",p.toFixed(3));});};
+const stackFx=()=>{const acc=document.querySelector(".stack .acc");if(!acc)return;
+  const sc=acc.children,box=acc.parentElement,q=(parseFloat(getComputedStyle(acc).top)-box.getBoundingClientRect().top)/(box.offsetHeight-acc.offsetHeight),on=Math.max(0,Math.min(sc.length-1,Math.floor(q*sc.length)));
+  [...sc].forEach((el,i)=>el.classList.toggle("on",i===on));};
 addEventListener("scroll",stackFx,{passive:true});addEventListener("resize",stackFx);
 /* hover card with event details and direct sign-up link */
 const popHTML=e=>`<div class="pp-art"><img src="${img(e.photo2||e.photo,760,400)}" alt=""><div class="in"><img class="lg" src="assets/logo/logo-h-dark.png" alt="French AI Talents"><div><span class="kick">${FAT.type(e.type)}</span><h4>${L(e.title)}</h4></div></div></div><div class="pp-b"><p class="pp-s">${L(e.short)}</p><div class="pp-f">${[[t("when"),FAT.evDate(e)],[t("where"),e.date?FAT.evPlace(e):"Paris"],[L({fr:"Inscription",en:"Sign-up"}),e.date?"":L({fr:"Pas encore ouverte",en:"Not open yet"})],[t("time"),e.time],[t("level"),L(e.level)],[t("spots"),e.spots]].filter(x=>x[1]).map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>${e.program?`<ul class="pp-p">${e.program.slice(0,3).map(x=>`<li><b>${x.t}</b><span>${L(x)}</span></li>`).join("")}</ul>`:""}<div class="pp-a">${regBlock(e,1)}<a class="btn g sm" href="${FAT.link("event",e.id)}">${t("see_event")}</a></div><p class="pp-n">${e.date?t("register_note"):closedNote()}</p></div>`;
