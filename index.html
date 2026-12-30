@@ -451,9 +451,15 @@ footer{margin-top:0;padding:clamp(48px,6vw,80px) 0 40px}
   .bento .tile p{font-size:14px;line-height:1.5;color:var(--soft);text-shadow:none;margin:0;max-width:none}
   .bento .tile .lbl{color:var(--mute);letter-spacing:.14em}
 }
-/* partners title: same heading as the other sections on desktop, small label on mobile */
-.pth{display:none}
-@media(min-width:961px){.ptop .plbl{display:none}.ptop .pth{display:block;margin-bottom:12px}}
+/* hero events and partners share the section heading style */
+.ptop .pth{margin-bottom:12px}
+.hch.hch{align-items:flex-end;flex-wrap:nowrap}
+.hch h2{font:300 clamp(36px,5vw,76px)/1 "Poppins";letter-spacing:-.035em;margin:0}
+.hch.hch a.lbl{text-transform:none;letter-spacing:0;font-size:15px;white-space:nowrap}
+@media(max-width:960px){
+  .hch h2,.ptop .pth h2{font-size:clamp(31px,9.2vw,36px);line-height:1.05}
+  .hch.hch{position:relative;padding-right:0}.hch h2{width:100%}.hch.hch a.lbl{position:absolute;right:0;bottom:4px}
+}
 </style>
 </head>
 <body>
@@ -511,7 +517,7 @@ const TEAMPH={"Lou-Anne Lombart":"pdp_lou-anne","Quentin Bosseboeuf":"pdp_quenti
 const memPh=m=>TEAMPH[m.name]?`assets/team/${TEAMPH[m.name]}.jpeg`:"";
 const ptile=(x,dup)=>`<${x.h?`a href="${x.h}" target="_blank" rel="noopener"${dup?` tabindex="-1" aria-hidden="true"`:""}`:`span${dup?` aria-hidden="true"`:""}`} class="pt${x.full?" full":""}" style="${x.bg?`background:${x.bg}`:""}" title="${x.n}"><img src="${PART+x.f}" alt="${dup?"":x.n}" loading="lazy" style="${x.z?`transform:scale(${x.z})`:""}"></${x.h?"a":"span"}>`;
 const ALLP=[...PARTNERS,...ASSOS];
-const ptop=()=>`<section class="ptop"><div class="w"><p class="lbl plbl">${L({fr:"Entreprises & associations partenaires",en:"Partner companies & associations"})}</p><div class="th pth"><h2>${L({fr:'Nos <span class="grad">partenaires</span>',en:'Our <span class="grad">partners</span>'})}</h2></div></div><div class="pband"><div class="ptrack">${ALLP.map(x=>ptile(x)).join("")}<span class="pdup" aria-hidden="true">${ALLP.map(x=>ptile(x,1)).join("")}</span></div></div></section>`;
+const ptop=()=>`<section class="ptop"><div class="w"><div class="th pth"><h2>${L({fr:'Nos <span class="grad">partenaires</span>',en:'Our <span class="grad">partners</span>'})}</h2></div></div><div class="pband"><div class="ptrack">${ALLP.map(x=>ptile(x)).join("")}<span class="pdup" aria-hidden="true">${ALLP.map(x=>ptile(x,1)).join("")}</span></div></div></section>`;
 /* m10-only copy built on the team's "Notre force" values */
 const V={
 values:[
@@ -541,7 +547,7 @@ const views={
 home(){const n=FAT.next();return `
 <section class="hero"><div class="w">
 <h1>${L({fr:"L'IA comme point commun. <br class='hbr'><span class='grad'>L'humain comme force.</span>",en:"AI as our common ground. <br class='hbr'><span class='grad'>People as our strength.</span>"})}</h1><p>${L(V.pitch)}</p><div class="hcta"><a class="btn" href="${FAT.whatsapp}" target="_blank" rel="noopener">${WA}${t("cta_join")}</a><a class="btn g" href="${FAT.link("events")}">${t("see_events")}</a></div></div>
-<div class="w hcar"><div class="hch"><span class="lbl">${L({fr:"Nos prochains événements",en:"Our upcoming events"})}</span><a class="lbl" href="${FAT.link("events")}">${t("see_all")} →</a></div><div class="tl">${FAT.upcoming().map(hev).join("")}</div></div></section>
+<div class="w hcar"><div class="hch"><h2>${L({fr:'Nos prochains <span class="grad">événements</span>',en:'Our upcoming <span class="grad">events</span>'})}</h2><a class="lbl" href="${FAT.link("events")}">${t("see_all")}</a></div><div class="tl">${FAT.upcoming().map(hev).join("")}</div></div></section>
 ${ptop()}
 <section class="stack"><div class="w">
 <div class="sc"><div class="scard"><span class="lbl">01 · ${t("mission")}</span><h2>${L({fr:"Réunir <b>experts et curieux de l'IA</b>, de toutes les disciplines, pour <b>croiser les regards</b>, s'entraider et bâtir <b class='grad'>un réseau qui compte.</b>",en:"Bring together <b>AI experts and the AI-curious</b>, from every discipline, to <b>share perspectives</b>, help each other and build <b class='grad'>a network that matters.</b>"})}</h2></div></div>
@@ -643,7 +649,7 @@ function frame(){
   if(trDirty||++trAge>40){trDirty=false;trAge=0;TR.length=0;
     if(home){const push=(r,fl)=>{if(r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth)TR.push([r.left*DPR,r.top*DPR,r.right*DPR,r.bottom*DPR,fl]);};
       const lines=(sel,fl)=>document.querySelectorAll(sel).forEach(el=>{const rg=document.createRange();rg.selectNodeContents(el);for(const r of rg.getClientRects())push(r,fl);});
-      lines(".hero>.w>p",.08);lines(".ptop .plbl",.08);lines(".hch .lbl",.08);lines(".hero h1",.3);
+      lines(".hero>.w>p",.08);lines(".hch .lbl",.08);lines(".hero h1",.3);
       document.querySelectorAll(".hcar .evc").forEach(el=>push(el.getBoundingClientRect(),.08));
       document.querySelectorAll(".hcta a").forEach(el=>push(el.getBoundingClientRect(),.3));}}
   const FM=28*DPR,fade=(x,y)=>{let m=1;for(const r of TR){const dx=Math.max(r[0]-x,0,x-r[2]),dy=Math.max(r[1]-y,0,y-r[3]);if(dx>=FM||dy>=FM)continue;const d=Math.hypot(dx,dy);if(d<FM){const v=r[4]+(1-r[4])*(d/FM)**2;if(v<m)m=v;}}return m;};
