@@ -451,6 +451,9 @@ footer{margin-top:0;padding:clamp(48px,6vw,80px) 0 40px}
   .bento .tile p{font-size:14px;line-height:1.5;color:var(--soft);text-shadow:none;margin:0;max-width:none}
   .bento .tile .lbl{color:var(--mute);letter-spacing:.14em}
 }
+/* partners title: same heading as the other sections on desktop, small label on mobile */
+.pth{display:none}
+@media(min-width:961px){.ptop .plbl{display:none}.ptop .pth{display:block;margin-bottom:12px}}
 </style>
 </head>
 <body>
@@ -508,7 +511,7 @@ const TEAMPH={"Lou-Anne Lombart":"pdp_lou-anne","Quentin Bosseboeuf":"pdp_quenti
 const memPh=m=>TEAMPH[m.name]?`assets/team/${TEAMPH[m.name]}.jpeg`:"";
 const ptile=(x,dup)=>`<${x.h?`a href="${x.h}" target="_blank" rel="noopener"${dup?` tabindex="-1" aria-hidden="true"`:""}`:`span${dup?` aria-hidden="true"`:""}`} class="pt${x.full?" full":""}" style="${x.bg?`background:${x.bg}`:""}" title="${x.n}"><img src="${PART+x.f}" alt="${dup?"":x.n}" loading="lazy" style="${x.z?`transform:scale(${x.z})`:""}"></${x.h?"a":"span"}>`;
 const ALLP=[...PARTNERS,...ASSOS];
-const ptop=()=>`<section class="ptop"><div class="w"><p class="lbl plbl">${L({fr:"Entreprises & associations partenaires",en:"Partner companies & associations"})}</p></div><div class="pband"><div class="ptrack">${ALLP.map(x=>ptile(x)).join("")}<span class="pdup" aria-hidden="true">${ALLP.map(x=>ptile(x,1)).join("")}</span></div></div></section>`;
+const ptop=()=>`<section class="ptop"><div class="w"><p class="lbl plbl">${L({fr:"Entreprises & associations partenaires",en:"Partner companies & associations"})}</p><div class="th pth"><h2>${L({fr:'Nos <span class="grad">partenaires</span>',en:'Our <span class="grad">partners</span>'})}</h2></div></div><div class="pband"><div class="ptrack">${ALLP.map(x=>ptile(x)).join("")}<span class="pdup" aria-hidden="true">${ALLP.map(x=>ptile(x,1)).join("")}</span></div></div></section>`;
 /* m10-only copy built on the team's "Notre force" values */
 const V={
 values:[
