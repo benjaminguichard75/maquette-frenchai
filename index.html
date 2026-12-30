@@ -274,10 +274,7 @@ nav.n a:hover:after,nav.n a.active:after{transform:none}
 a.pt:hover{transform:translateY(-6px) scale(1.06) rotate(-1.5deg);box-shadow:0 26px 60px -20px rgba(var(--c3r),.85),0 0 0 1px rgba(var(--c3r),.6)}
 .mem .mono{display:grid;place-items:center;width:100%;height:100%;font:400 clamp(40px,5vw,72px) "Poppins";background-color:rgba(var(--c1r),.12)}
 .form select:focus{border-color:var(--c2);box-shadow:0 0 0 4px rgba(var(--c2r),.2);outline:0}
-/* mots-clés des cartes mission / ambition */
-.kw{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
-.kw span{padding:7px 14px;border-radius:99px;border:1px solid rgba(var(--c3r),.35);background:rgba(var(--c1r),.14);font:400 12px "Poppins";letter-spacing:.04em;color:var(--soft2)}
-@media(max-width:960px){.pt{width:140px;height:74px;margin-right:14px;padding:10px 14px;border-radius:18px}.kw{margin-top:20px;gap:6px}.kw span{font-size:11px;padding:5px 11px}}
+@media(max-width:960px){.pt{width:140px;height:74px;margin-right:14px;padding:10px 14px;border-radius:18px}}
 @media(max-width:960px){
   .hch{padding-right:32px}
   .aurora{animation:none}
@@ -413,9 +410,6 @@ footer{margin-top:0;padding:clamp(48px,6vw,80px) 0 40px}
   .stack .sc:first-of-type{border-top:0}
   .stack .sc .scard{--p:0!important;margin:0;padding:8px 32px 40px;background:none;border:0;border-radius:0;box-shadow:none;transform:none;backdrop-filter:none;-webkit-backdrop-filter:none}
   .stack .scard h2{font-size:min(8.7vw,4.6svh,34px);line-height:1.15;margin-top:20px}
-  .stack .kw{gap:0;margin-top:24px}
-  .stack .kw span{padding:0;border:0;background:none;font-size:12px;color:var(--mute)}
-  .stack .kw span:not(:last-child)::after{content:"·";margin:0 8px}
 }
 /* mobile formats: a plain list with thumbnails */
 @media(max-width:960px){
@@ -534,8 +528,8 @@ home(){const n=FAT.next();return `
 <div class="w hcar"><div class="hch"><span class="lbl">${L({fr:"Nos prochains événements",en:"Our upcoming events"})}</span><a class="lbl" href="${FAT.link("events")}">${t("see_all")} →</a></div><div class="tl">${FAT.upcoming().map(hev).join("")}</div></div></section>
 ${ptop()}
 <section class="stack"><div class="w">
-<div class="sc"><div class="scard"><span class="lbl">01 · ${t("mission")}</span><h2>${L({fr:"Réunir <b>experts et curieux de l'IA</b>, de toutes les disciplines, pour <b>croiser les regards</b>, s'entraider et bâtir <b class='grad'>un réseau qui compte.</b>",en:"Bring together <b>AI experts and the AI-curious</b>, from every discipline, to <b>share perspectives</b>, help each other and build <b class='grad'>a network that matters.</b>"})}</h2><div class="kw">${L({fr:["IA","Expertise","Curiosité","Multidisciplinaire","Lien humain","Entraide","Réseau"],en:["AI","Expertise","Curiosity","Multidisciplinary","Human connection","Mutual help","Network"]}).map(k=>`<span>${k}</span>`).join("")}</div></div></div>
-<div class="sc"><div class="scard"><span class="lbl">02 · ${L({fr:"Notre ambition",en:"Our ambition"})}</span><h2>${L({fr:"<b>Porter la voix</b> des jeunes talents français de l'IA, <b class='grad'>de Paris au monde.</b>",en:"<b>Carry the voice</b> of young French AI talent, <b class='grad'>from Paris to the world.</b>"})}</h2><div class="kw">${L({fr:["Porter la voix","Jeunes talents","IA française"],en:["Raising our voice","Young talent","French AI"]}).map(k=>`<span>${k}</span>`).join("")}</div></div></div>
+<div class="sc"><div class="scard"><span class="lbl">01 · ${t("mission")}</span><h2>${L({fr:"Réunir <b>experts et curieux de l'IA</b>, de toutes les disciplines, pour <b>croiser les regards</b>, s'entraider et bâtir <b class='grad'>un réseau qui compte.</b>",en:"Bring together <b>AI experts and the AI-curious</b>, from every discipline, to <b>share perspectives</b>, help each other and build <b class='grad'>a network that matters.</b>"})}</h2></div></div>
+<div class="sc"><div class="scard"><span class="lbl">02 · ${L({fr:"Notre ambition",en:"Our ambition"})}</span><h2>${L({fr:"<b>Porter la voix</b> des jeunes talents français de l'IA, <b class='grad'>de Paris au monde.</b>",en:"<b>Carry the voice</b> of young French AI talent, <b class='grad'>from Paris to the world.</b>"})}</h2></div></div>
 <div class="sc"><div class="scard"><span class="lbl">03 · ${L({fr:"Et toi ?",en:"And you?"})}</span><h2>${L({fr:"Expert ou curieux, ta place est <b>parmi nous.</b> <b class='grad'>Rejoins la communauté.</b>",en:"Expert or curious, your place is <b>with us.</b> <b class='grad'>Join the community.</b>"})}</h2><a class="btn" style="margin-top:34px" href="${FAT.whatsapp}" target="_blank">${WA}${t("cta_join")}</a></div></div>
 <div class="dwell"></div>
 </div></section>
