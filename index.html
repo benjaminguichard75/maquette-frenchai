@@ -438,6 +438,19 @@ footer{margin-top:0;padding:clamp(48px,6vw,80px) 0 40px}
   footer .g>:last-child a:nth-of-type(n+2){font-size:12px;color:var(--mute)}
   footer>.w:last-child{margin-top:16px!important;font-size:12px!important}
 }
+/* desktop formats: five equal columns, tall photo above plain text */
+@media(min-width:961px){
+  .sec:has(.bento){background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
+  .bento[class]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:none;grid-template-areas:none;grid-auto-rows:auto;gap:16px;align-items:start}
+  .bento .tile[class]{display:block;grid-area:auto;min-height:0;height:auto;overflow:visible;background:none;border:0;border-radius:0;box-shadow:none;transform:none!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .bento .tile[class]::before,.bento .tile[class]::after,.bento .tile .ph::after{display:none}
+  .bento .tile .ph{position:static;display:block;width:auto;height:clamp(240px,25vw,360px);border-radius:8px;overflow:hidden;opacity:1;filter:none}
+  .bento .tile .ph img{width:100%;height:100%;object-fit:cover;opacity:1;filter:none;transform:none}
+  .bento .tile .c{position:static;height:auto;padding:18px 0 0;color:var(--fg);text-shadow:none}
+  .bento .tile h3{font-size:21px;margin:8px 0;text-shadow:none}
+  .bento .tile p{font-size:14px;line-height:1.5;color:var(--soft);text-shadow:none;margin:0;max-width:none}
+  .bento .tile .lbl{color:var(--mute);letter-spacing:.14em}
+}
 </style>
 </head>
 <body>
