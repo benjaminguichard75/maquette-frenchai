@@ -403,17 +403,24 @@ footer{margin-top:0;padding:clamp(48px,6vw,80px) 0 40px}
   .hev h3{margin:0 0 2px;text-shadow:none}
 }
 @media(max-width:380px){.hero{padding-top:104px}.hero p{font-size:15px}}
-/* mobile stack: one full-bleed text panel per scroll, no card chrome */
+/* mobile stack: a pinned accordion, one panel open per scroll step; the wrapper is inert on desktop */
+.acc{display:contents}
 @media(max-width:960px){
   /* panels stick just under the header, so no large top padding is needed above the first one */
   .stack{padding-top:0}.ptop{padding-bottom:0}
-  .stack .dwell{height:0}
-  .stack .sc{top:64px;height:calc(100lvh - 64px);align-items:center;margin-inline:calc(50% - 50vw);padding:0 0 calc(100lvh - 100svh);background:var(--bg);border-top:1px solid var(--edge)}
-  .stack .sc:first-of-type{border-top:0}
-  .stack .sc .scard{--p:0!important;margin:0;padding:32px;background:none;border:0;border-radius:0;box-shadow:none;transform:none;backdrop-filter:none;-webkit-backdrop-filter:none}
-  .stack .scard h2{font-size:clamp(31px,9.2vw,36px);line-height:1.05}
-  .stack .scard .stx{font-size:min(5.6vw,3svh,22px);margin-top:18px}
+  .stack .dwell{height:150svh}
+  .stack .acc{display:flex;flex-direction:column;justify-content:center;position:sticky;top:64px;height:calc(100lvh - 64px);margin-inline:calc(50% - 50vw);padding:0 32px calc(100lvh - 100svh);background:var(--bg)}
+  .stack .sc{position:static;display:block;height:auto;padding:0;border-top:1px solid var(--edge)}
+  .stack .sc:last-child{border-bottom:1px solid var(--edge)}
+  .stack .sc .scard{--p:0!important;margin:0;padding:22px 0;background:none;border:0;border-radius:0;box-shadow:none;transform:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .stack .scard h2{font-size:clamp(31px,9.2vw,36px);line-height:1.05;opacity:.35;transition:opacity .4s}
+  .stack .scard .stx{font-size:min(5.2vw,2.8svh,20px);margin-top:14px}
+  .stack .fold{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s,visibility .5s}
+  .stack .fold>div{overflow:hidden}
+  .stack .fold .btn{margin-top:22px!important}
+  .stack .sc.on h2{opacity:1}.stack .sc.on .fold{grid-template-rows:1fr;visibility:visible}
 }
+@media(prefers-reduced-motion:reduce){.stack .fold,.stack .scard h2{transition:none}}
 /* mobile formats: a plain list with thumbnails */
 @media(max-width:960px){
   .sec:has(.bento){background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
@@ -560,9 +567,11 @@ home(){const n=FAT.next();return `
 <div class="w hcar"><div class="hch"><h2>${L({fr:'Nos prochains <span class="grad">événements</span>',en:'Our upcoming <span class="grad">events</span>'})}</h2><a class="lbl" href="${FAT.link("events")}">${t("see_all")}</a></div><div class="tl">${FAT.upcoming().map(hev).join("")}</div></div></section>
 ${ptop()}
 <section class="stack"><div class="w">
-<div class="sc"><div class="scard"><h2>${L({fr:'Notre <span class="grad">mission</span>',en:'Our <span class="grad">mission</span>'})}</h2><p class="stx">${L({fr:"Réunir <b>experts et curieux de l'IA</b>, de toutes les disciplines, pour <b>croiser les regards</b>, s'entraider et bâtir <b>un réseau qui compte.</b>",en:"Bring together <b>AI experts and the AI-curious</b>, from every discipline, to <b>share perspectives</b>, help each other and build <b>a network that matters.</b>"})}</p></div></div>
-<div class="sc"><div class="scard"><h2>${L({fr:'Notre <span class="grad">ambition</span>',en:'Our <span class="grad">ambition</span>'})}</h2><p class="stx">${L({fr:"<b>Porter la voix</b> des jeunes talents français de l'IA, <b>de Paris au monde.</b>",en:"<b>Carry the voice</b> of young French AI talent, <b>from Paris to the world.</b>"})}</p></div></div>
-<div class="sc"><div class="scard"><h2>${L({fr:'Et <span class="grad">toi ?</span>',en:'And <span class="grad">you?</span>'})}</h2><p class="stx">${L({fr:"Expert ou curieux, ta place est <b>parmi nous.</b> <b>Rejoins la communauté.</b>",en:"Expert or curious, your place is <b>with us.</b> <b>Join the community.</b>"})}</p><a class="btn" style="margin-top:34px" href="${FAT.whatsapp}" target="_blank">${WA}${t("cta_join")}</a></div></div>
+<div class="acc">
+<div class="sc"><div class="scard"><h2>${L({fr:'Notre <span class="grad">mission</span>',en:'Our <span class="grad">mission</span>'})}</h2><div class="fold"><div><p class="stx">${L({fr:"Réunir <b>experts et curieux de l'IA</b>, de toutes les disciplines, pour <b>croiser les regards</b>, s'entraider et bâtir <b>un réseau qui compte.</b>",en:"Bring together <b>AI experts and the AI-curious</b>, from every discipline, to <b>share perspectives</b>, help each other and build <b>a network that matters.</b>"})}</p></div></div></div></div>
+<div class="sc"><div class="scard"><h2>${L({fr:'Notre <span class="grad">ambition</span>',en:'Our <span class="grad">ambition</span>'})}</h2><div class="fold"><div><p class="stx">${L({fr:"<b>Porter la voix</b> des jeunes talents français de l'IA, <b>de Paris au monde.</b>",en:"<b>Carry the voice</b> of young French AI talent, <b>from Paris to the world.</b>"})}</p></div></div></div></div>
+<div class="sc"><div class="scard"><h2>${L({fr:'Et <span class="grad">toi ?</span>',en:'And <span class="grad">you?</span>'})}</h2><div class="fold"><div><p class="stx">${L({fr:"Expert ou curieux, ta place est <b>parmi nous.</b> <b>Rejoins la communauté.</b>",en:"Expert or curious, your place is <b>with us.</b> <b>Join the community.</b>"})}</p><a class="btn" style="margin-top:34px" href="${FAT.whatsapp}" target="_blank">${WA}${t("cta_join")}</a></div></div></div></div>
+</div>
 <div class="dwell"></div>
 </div></section>
 <section class="sec"><div class="w"><div class="th"><h2>${L({fr:"Nos <span class='grad'>formats</span>",en:"Our <span class='grad'>formats</span>"})}</h2><a class="btn g" href="${FAT.link("events")}">${t("see_all")}</a></div>
@@ -679,7 +688,9 @@ function frame(){
 frame();
 
 /* stacked cards: a card recedes while the next one covers it */
-const stackFx=()=>{const sc=document.querySelectorAll(".stack .sc");sc.forEach((el,i)=>{const nx=sc[i+1];if(!nx)return;const p=Math.min(1,Math.max(0,1-nx.getBoundingClientRect().top/innerHeight));el.firstElementChild.style.setProperty("--p",p.toFixed(3));});};
+const stackFx=()=>{const sc=document.querySelectorAll(".stack .sc"),acc=document.querySelector(".stack .acc");
+  if(acc){const q=(64-acc.parentElement.getBoundingClientRect().top)/(acc.parentElement.offsetHeight-acc.offsetHeight),on=Math.max(0,Math.min(sc.length-1,Math.floor(q*sc.length)));sc.forEach((el,i)=>el.classList.toggle("on",i===on));}
+  sc.forEach((el,i)=>{const nx=sc[i+1];if(!nx)return;const p=Math.min(1,Math.max(0,1-nx.getBoundingClientRect().top/innerHeight));el.firstElementChild.style.setProperty("--p",p.toFixed(3));});};
 addEventListener("scroll",stackFx,{passive:true});addEventListener("resize",stackFx);
 /* hover card with event details and direct sign-up link */
 const popHTML=e=>`<div class="pp-art"><img src="${img(e.photo2||e.photo,760,400)}" alt=""><div class="in"><img class="lg" src="assets/logo/logo-h-dark.png" alt="French AI Talents"><div><span class="kick">${FAT.type(e.type)}</span><h4>${L(e.title)}</h4></div></div></div><div class="pp-b"><p class="pp-s">${L(e.short)}</p><div class="pp-f">${[[t("when"),FAT.evDate(e)],[t("where"),e.date?FAT.evPlace(e):"Paris"],[L({fr:"Inscription",en:"Sign-up"}),e.date?"":L({fr:"Pas encore ouverte",en:"Not open yet"})],[t("time"),e.time],[t("level"),L(e.level)],[t("spots"),e.spots]].filter(x=>x[1]).map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join("")}</div>${e.program?`<ul class="pp-p">${e.program.slice(0,3).map(x=>`<li><b>${x.t}</b><span>${L(x)}</span></li>`).join("")}</ul>`:""}<div class="pp-a">${regBlock(e,1)}<a class="btn g sm" href="${FAT.link("event",e.id)}">${t("see_event")}</a></div><p class="pp-n">${e.date?t("register_note"):closedNote()}</p></div>`;
